@@ -17,6 +17,7 @@ from api.classification import (
     SortieInvalide,
     classer,
 )
+from api.parcours import router as routeur_parcours
 
 QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333")
 
@@ -30,6 +31,7 @@ async def demarrage(app: FastAPI):
 
 
 app = FastAPI(lifespan=demarrage, docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(routeur_parcours)
 
 
 def erreur(statut: int, code: str, message: str) -> JSONResponse:
