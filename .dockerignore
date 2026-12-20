@@ -1,0 +1,7 @@
+**
+!api/
+!api/*.py
+!api/requirements.txt
+!tests/
+!tests/*.py
+!tests/messages_fr.csv

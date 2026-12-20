@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Mesures locales du lot A
+tests/dernier_essai.csv
