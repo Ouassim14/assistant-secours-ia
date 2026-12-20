@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b00020">
+  <title>Assistant premiers secours</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Les numéros ne dépendent pas de l'API : ils restent utilisables si elle est en panne. -->
+  <header class="urgences" aria-label="Numéros d'urgence">
+    <a class="appel" href="tel:141"><span class="numero">141</span><span class="nom">SAMU</span></a>
+    <a class="appel" href="tel:15"><span class="numero">15</span><span class="nom">Protection civile</span></a>
+    <a class="appel" href="tel:112"><span class="numero">112</span><span class="nom">Urgences</span></a>
+  </header>
+
+  <main>
+    <p class="avertissement-test">Version de test : les consignes affichées sont fictives.</p>
+
+    <p id="haut-parleur" class="haut-parleur" hidden>
+      Mettez le haut-parleur et gardez cette page ouverte.
+    </p>
+
+    <div id="erreur" class="erreur" role="alert" hidden>
+      <p id="erreur-texte"></p>
+      <p><strong>Les numéros 141, 15 et 112 ci-dessus restent disponibles : appelez-les directement.</strong></p>
+      <button type="button" id="reessayer" class="bouton secondaire">Réessayer</button>
+    </div>
+
+    <!-- Écran 1 : description de la situation -->
+    <section id="ecran-message" class="ecran">
+      <h1>Que se passe-t-il ?</h1>
+      <form id="form-message">
+        <label for="texte" class="label">Décrivez la situation en quelques mots</label>
+        <textarea id="texte" name="texte" rows="3" maxlength="500" required
+                  placeholder="Ex. : une personne est au sol et ne répond pas"></textarea>
+        <button type="submit" id="envoyer" class="bouton principal">Envoyer</button>
+      </form>
+    </section>
+
+    <!-- Écran 2 : une seule consigne à la fois -->
+    <section id="ecran-consigne" class="ecran" hidden aria-live="assertive">
+      <p id="consigne" class="consigne"></p>
+      <div id="boutons" class="boutons"></div>
+      <p id="source" class="source"></p>
+    </section>
+
+    <!-- Écran 3 : bilan à transmettre aux secours -->
+    <section id="ecran-bilan" class="ecran" hidden>
+      <h2>Bilan à donner aux secours</h2>
+      <dl id="bilan" class="bilan"></dl>
+    </section>
+
+    <p id="attente" class="attente" hidden aria-live="polite">Envoi en cours…</p>
+
+    <!-- Géolocalisation -->
+    <section class="position" aria-labelledby="titre-position">
+      <h2 id="titre-position">Votre position</h2>
+      <p id="position-etat" aria-live="polite">Recherche de votre position…</p>
+      <form id="form-repere" hidden>
+        <label for="repere" class="label">Indiquez un repère proche</label>
+        <input id="repere" name="repere" type="text" maxlength="200" autocomplete="off"
+               placeholder="Ex. : devant la pharmacie, avenue …">
+        <button type="submit" class="bouton secondaire">Enregistrer le repère</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

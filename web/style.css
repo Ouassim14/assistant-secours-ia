@@ -1,0 +1,142 @@
+/* Mobile d'abord (360 px), contraste élevé, lisible sous stress. */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --rouge: #b00020;      /* blanc sur ce rouge : contraste ≈ 7:1 */
+  --rouge-fonce: #7a0016;
+  --texte: #111;
+  --fond: #fff;
+  --gris: #555;
+  --focus: #ffbf00;
+}
+
+html { font-size: 112.5%; }   /* 18 px de base */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.45;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+main { padding: 0.75rem 1rem 2rem; max-width: 40rem; margin: 0 auto; }
+
+/* Numéros d'urgence : toujours visibles en haut de l'écran */
+.urgences {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  padding: 0.5rem;
+  background: var(--fond);
+  border-bottom: 3px solid var(--rouge);
+}
+
+.appel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0.3rem;
+  border-radius: 0.6rem;
+  background: var(--rouge);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+}
+.appel:active { background: var(--rouge-fonce); }
+.appel .numero { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.appel .nom { font-size: 0.8rem; font-weight: 600; line-height: 1.15; }
+
+.avertissement-test {
+  margin: 0 0 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px dashed var(--gris);
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.haut-parleur {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border-left: 6px solid var(--rouge);
+  background: #fff4f5;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+h1 { font-size: 1.6rem; margin: 0.5rem 0; }
+h2 { font-size: 1.25rem; margin: 1rem 0 0.5rem; }
+
+.label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+
+textarea, input[type="text"] {
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--texte);
+  border: 3px solid var(--texte);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.bouton {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 800;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.principal { background: var(--texte); color: #fff; border: 3px solid var(--texte); }
+.secondaire { background: #fff; color: var(--texte); border: 3px solid var(--texte); }
+.bouton:disabled { opacity: 0.45; cursor: not-allowed; }
+
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Une seule consigne par écran, en gros caractères */
+.consigne {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.boutons .bouton { margin-top: 0.6rem; }
+.source { margin-top: 1rem; font-size: 0.8rem; color: var(--gris); }
+
+.bilan { margin: 0; font-size: 1.15rem; }
+.bilan dt { font-weight: 800; margin-top: 0.6rem; }
+.bilan dd { margin: 0 0 0.2rem; padding-bottom: 0.4rem; border-bottom: 1px solid #ccc; }
+
+.erreur {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 3px solid var(--rouge);
+  border-radius: 0.5rem;
+  background: #fff4f5;
+  font-size: 1.05rem;
+}
+.erreur p { margin: 0 0 0.5rem; }
+
+.attente { font-size: 1.2rem; font-weight: 700; }
+
+.position { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 2px solid #ddd; }
+.position p { margin: 0 0 0.5rem; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .appel, .bouton { transition: background-color 0.1s; }
+}
