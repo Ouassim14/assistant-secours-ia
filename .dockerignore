@@ -5,3 +5,6 @@
 !tests/
 !tests/*.py
 !tests/messages_fr.csv
+!data/
+!data/protocoles/
+!data/protocoles/*.json
