@@ -92,9 +92,43 @@ async def identifier(texte: str) -> str:
 
 Une entrée invalide lève `ValidationError` (422 sur la route technique).
 `SortieInvalide` (502) et `ModeleIndisponible` (503) signalent des échecs
-techniques distincts de `ambigu`. Aucune consigne n'est produite. Les fiches et
-l'arbre sont réservés au lot B. Les routes `/session`, `/message`, `/reponse`,
+techniques distincts de `ambigu`. Cette route ne produit aucune consigne ; le
+parcours avec fiches et arbre est implémenté dans le lot B. Les routes
+`/session`, `/message`, `/reponse`,
 `/bilan` et l'interface restent au lot C.
+
+### Lot B · Socle technique en cours
+
+Les contrats Pydantic sont dans `api/graph/schemas.py`. Une fiche exige une
+source par étape, des identifiants uniques et une étape d'entrée `etape_1`.
+Une fiche `valide` exige aussi un relecteur et une date de validation ; une
+fiche `a_relire` ne peut pas fournir de consigne.
+
+`api/graph/ingestion.py` charge les fiches dans la collection Qdrant
+`protocoles`. `api/graph/retrieval.py` recherche par `protocol_id` et `step_id`
+exacts ; le texte n'est ni réécrit ni choisi par similarité. La collection
+contient un vecteur technique inutilisé, car Qdrant exige un vecteur, mais le
+parcours ne fait aucune recherche vectorielle.
+
+`api/graph/decision.py` contient l'arbre LangGraph déterministe. Il demande si
+la personne répond, puis si elle respire, et ne récupère une étape qu'en cas de
+branche définie et de fiche validée. Chaque étape déclare sa question et ses
+transitions vers un identifiant exact ; la réponse suivante fait avancer
+l'arbre sans appel au modèle. Le parcours inconscience demande si un traumatisme
+est possible, puis surveille la respiration ; une réponse anormale mène à la
+première étape du parcours arrêt cardiaque. Les conditions sur le DAE et les
+insufflations restent dans le texte des fiches. Les tests rejouent cinq fois les
+séquences couvertes et comparent l'ordre complet des étapes.
+
+Les brouillons `data/protocoles/inconscience.json`
+et `data/protocoles/arret_cardiaque.json` synthétisent en français le livret
+grand public ERC 2025, pour adultes uniquement. Chaque étape cite la section et
+la page source ; ils restent `a_relire`, ne sont pas chargés dans Qdrant et ne
+doivent pas être utilisés avant validation par un secouriste au Maroc. La
+référence et les limites d'adaptation sont consignées dans
+`data/protocoles/sources.json`.
+
+Les tests ciblés sont `python -m unittest tests.test_graph tests.test_protocol_store -v`.
 
 ### Rejouer les essais
 

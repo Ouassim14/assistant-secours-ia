@@ -53,6 +53,8 @@ async def _get_protocol_step(
             "step_id": payload["step_id"],
             "text": payload["text"],
             "source": payload["source"],
+            "question": payload.get("question"),
+            "transitions": payload.get("transitions", {}),
         }
     )
 

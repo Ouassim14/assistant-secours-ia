@@ -8,6 +8,21 @@
     {
       "step_id": "etape_1",
       "text": "La personne ne répond pas, mais semble respirer normalement. Appelle les secours locaux, active le haut-parleur de ton téléphone et suis les instructions de l'opérateur.",
+      "question": "traumatisme_possible",
+      "transitions": {
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_2"
+        },
+        "oui": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_3"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_3"
+        }
+      },
       "source": {
         "organisme": "European Resuscitation Council",
         "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Step-by-Step, p. 27 (PDF p. 28) ; First Aid, p. 55 (PDF p. 56).",
@@ -17,6 +32,13 @@
     {
       "step_id": "etape_2",
       "text": "Si la baisse de conscience est liée à une maladie, qu'aucun traumatisme n'est apparent et que la personne n'a pas besoin de réanimation, place-la sur le côté, jambes et bras fléchis, la tête orientée pour faciliter sa respiration.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_4"
+        }
+      },
       "source": {
         "organisme": "European Resuscitation Council",
         "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position, p. 54 (PDF p. 55).",
@@ -26,6 +48,13 @@
     {
       "step_id": "etape_3",
       "text": "En cas de traumatisme possible, ne place pas la personne en position latérale et évite de la déplacer, sauf si l'endroit présente un danger. Reste auprès d'elle et suis les consignes des secours.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_4"
+        }
+      },
       "source": {
         "organisme": "European Resuscitation Council",
         "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Airway, pp. 54-55 (PDF pp. 55-56).",
@@ -35,6 +64,24 @@
     {
       "step_id": "etape_4",
       "text": "Surveille continuellement sa respiration et son niveau de réponse. Si sa respiration devient absente ou anormale, préviens immédiatement l'opérateur et passe au parcours « arrêt cardiaque » ; ne la laisse pas en position latérale.",
+      "question": "respire_t_il",
+      "transitions": {
+        "oui": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        },
+        "anormale": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        },
+        "incertain": {
+          "situation": "ambigu"
+        }
+      },
       "source": {
         "organisme": "European Resuscitation Council",
         "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Breathing, pp. 54-55 (PDF pp. 55-56).",
