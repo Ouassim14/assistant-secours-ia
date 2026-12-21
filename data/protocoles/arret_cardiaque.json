@@ -1,0 +1,54 @@
+{
+  "protocol_id": "arret_cardiaque",
+  "population": "adultes",
+  "version": "ERC-2025-brouillon-1",
+  "status": "a_relire",
+  "validation": null,
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "text": "Si la personne ne répond pas et ne respire pas normalement — y compris si elle halète ou produit des respirations bruyantes et irrégulières — considère un possible arrêt cardiaque. Appelle immédiatement le numéro d'urgence local, active le haut-parleur et suis les instructions de l'opérateur.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Check / Call, pp. 22-23 (PDF pp. 23-24) ; Step-by-Step, p. 27 (PDF p. 28).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "text": "Commence sans délai les compressions au centre de la poitrine, sur une surface ferme si possible. Pour un adulte, vise 100 à 120 compressions par minute et une profondeur de 5 à 6 cm ; relâche la pression après chaque compression et limite les pauses.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — CPR: chest compressions, p. 24 (PDF p. 25) ; Step-by-Step, p. 27 (PDF p. 28).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "text": "Si tu es formé et peux le faire, alterne 30 compressions et 2 insufflations. Si tu n'es pas formé, ne peux pas ou ne souhaites pas faire les insufflations, poursuis les compressions seules et suis les indications de l'opérateur.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — CPR: rescue breaths, p. 24 (PDF p. 25).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "text": "Si un défibrillateur (DAE) est disponible, demande à quelqu'un de l'apporter pendant que les compressions continuent. Dès son arrivée, allume-le, pose les électrodes sur la poitrine nue et suis ses instructions ; personne ne doit toucher la victime pendant l'analyse ou le choc. Reprends immédiatement les compressions lorsqu'il le demande.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — AED, pp. 24-25 (PDF pp. 25-26) ; Step-by-Step, p. 28 (PDF p. 29).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "text": "Continue la réanimation en suivant l'opérateur et le DAE jusqu'à ce qu'un professionnel te demande d'arrêter, que la personne se réveille, bouge et respire normalement, ou que tu sois épuisé.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — If no AED is available, p. 28 (PDF p. 29).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    }
+  ]
+}

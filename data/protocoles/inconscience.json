@@ -1,0 +1,45 @@
+{
+  "protocol_id": "inconscience",
+  "population": "adultes",
+  "version": "ERC-2025-brouillon-1",
+  "status": "a_relire",
+  "validation": null,
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "text": "La personne ne répond pas, mais semble respirer normalement. Appelle les secours locaux, active le haut-parleur de ton téléphone et suis les instructions de l'opérateur.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Step-by-Step, p. 27 (PDF p. 28) ; First Aid, p. 55 (PDF p. 56).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "text": "Si la baisse de conscience est liée à une maladie, qu'aucun traumatisme n'est apparent et que la personne n'a pas besoin de réanimation, place-la sur le côté, jambes et bras fléchis, la tête orientée pour faciliter sa respiration.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position, p. 54 (PDF p. 55).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "text": "En cas de traumatisme possible, ne place pas la personne en position latérale et évite de la déplacer, sauf si l'endroit présente un danger. Reste auprès d'elle et suis les consignes des secours.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Airway, pp. 54-55 (PDF pp. 55-56).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "text": "Surveille continuellement sa respiration et son niveau de réponse. Si sa respiration devient absente ou anormale, préviens immédiatement l'opérateur et passe au parcours « arrêt cardiaque » ; ne la laisse pas en position latérale.",
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Breathing, pp. 54-55 (PDF pp. 55-56).",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    }
+  ]
+}
