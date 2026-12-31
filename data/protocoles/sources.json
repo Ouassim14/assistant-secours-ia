@@ -1,0 +1,28 @@
+{
+  "pays": "MA",
+  "statut": "references_a_confirmer",
+  "date_de_recherche": "2026-12-20",
+  "sources": [
+    {
+      "id": "erc-guidelines-2025",
+      "organisme": "European Resuscitation Council",
+      "titre": "Guidelines on Cardiopulmonary Resuscitation 2025",
+      "version": "2025",
+      "url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-english/",
+      "document_pdf": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf",
+      "langue_source": "anglais",
+      "langue_brouillons": "français (synthèse traduite)",
+      "population_des_brouillons": "adultes",
+      "usage_prevu": "Référence scientifique à faire adapter et valider pour le contexte marocain.",
+      "note_droits": "Vérifier les conditions ERC avant diffusion : ses supports sont destinés à un usage pédagogique et ne doivent pas être modifiés sans autorisation."
+    },
+    {
+      "id": "ifrc-moroccan-red-crescent",
+      "organisme": "International Federation of Red Cross and Red Crescent Societies",
+      "titre": "Moroccan Red Crescent | National Societies Directory",
+      "url": "https://www.ifrc.org/national-societies-directory/moroccan-red-crescent",
+      "usage_prevu": "Identifier la Société nationale et obtenir ses références locales ; ce répertoire n'est pas une consigne médicale.",
+      "verification": "Référence trouvée dans le répertoire IFRC ; l'accès direct était indisponible lors de la recherche."
+    }
+  ]
+}
