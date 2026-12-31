@@ -1,101 +1,169 @@
-# assistant-secours-ia
+# Assistant Secours IA
 
-## Sprint 1 · Lot A — Infrastructure et classement
+## Sprint 2 · Lot A — Infrastructure et classement
 
-Prototype pédagogique à utiliser avec des messages fictifs. Le modèle retourne
-uniquement une situation. Une étiquette valide peut être incorrecte. Cette
-démonstration ne permet ni un diagnostic ni une intervention réelle.
+Prototype pédagogique à utiliser uniquement avec des témoignages fictifs.
+Le modèle renvoie une étiquette. Le parcours intégré du lot C affiche des
+étapes fictives `[TEST]`. Les deux fiches présentes restent à relire.
 
-### Lancer les quatre services
+[Résultats du sprint 2](tests/resultats.md) · [180 classifications](tests/resultats_s2.csv) · [Configuration Compose](docker-compose.yml)
 
-Depuis la racine du dépôt, avec Docker Desktop en mode conteneurs Linux ou
-Docker Engine et Compose 2.30+.
+### Démarrer sur ce PC
 
-```console
+Depuis la racine du dépôt, avec Docker Desktop en mode conteneurs Linux.
+
+```powershell
 docker compose up -d --build --wait
-```
-
-La première construction nécessite Internet pour les images, les dépendances
-et les poids du modèle. La configuration du dépôt utilise Qwen2.5-7B, le repli
-prévu au sprint 0. Le [modèle 7B](https://ollama.com/library/qwen2.5:7b)
-représente environ 4,7 Go à télécharger. La couche de l'image Ollama est
-réutilisée aux démarrages suivants. FastAPI attend le classement d'un message
-fictif de démarrage avant d'accepter du trafic. Le premier démarrage GPU peut
-prendre plusieurs minutes.
-
-Sur le PC des essais, le fichier local `.env` sélectionne le GPU et une copie
-isolée de Qwen2.5-0.5B déjà en cache. La même commande fonctionne sans
-retélécharger le modèle. Ce fichier est ignoré par Git.
-
-```console
 docker compose ps
-docker compose exec -T nginx curl -fsS --cacert /etc/nginx/local/cert.pem https://127.0.0.1/health
-docker compose exec -T ollama ollama list
 ```
 
-La santé renvoie `{"status":"ok"}` si FastAPI joint Qdrant et trouve le modèle
-configuré dans Ollama. Pour arrêter l'ensemble en conservant les volumes, lancer
-`docker compose down`.
+Ouvrir [la page en HTTPS](https://localhost:8443). L'autorité de développement
+est locale. Le navigateur peut signaler qu'il ne la connaît pas. Voir la section
+téléphone pour exporter son certificat public. Les essais automatisés vérifient
+le certificat sans changer la confiance du système.
 
-### S1-01 · Accès et isolation
+Au premier démarrage, FastAPI indexe les exemples et effectue un classement
+fictif. Attendre la fin de la commande avant d'essayer la page. Pour arrêter les
+services sans supprimer les données, utiliser `docker compose down`.
 
-| Service | Accès | Usage |
-| --- | --- | --- |
-| Nginx | `https://localhost:8443` | Entrée locale, certificat autosigné, clé, limitation du débit |
-| FastAPI | `api:8000` | Santé et classement |
-| Ollama | `ollama:11434` | Inférence locale uniquement |
-| Qdrant | `qdrant:6333` | Stockage persistant prêt à recevoir les fiches du lot B |
+Le fichier local `.env` de ce PC, ignoré par Git, donne accès au GPU et aux
+poids du volume `assistant-secours-ia-modeles` en lecture seule.
 
-- Seul Nginx publie des ports sur la boucle locale. Le port 8080 redirige
-  vers HTTPS. Le certificat de développement n'est pas installé dans le
-  magasin de confiance du poste. Aucun accès depuis le réseau local par défaut.
-- Les [réseaux internes Compose](https://docs.docker.com/reference/compose-file/networks/#internal)
-  séparent Nginx et FastAPI (`proxy`) de FastAPI, Ollama et Qdrant (`prive`).
-  Le modèle est téléchargé au build ou monté en lecture seule. Les fonctions
-  [cloud d’Ollama](https://docs.ollama.com/faq) et la télémétrie Qdrant sont désactivées.
-- Le volume `nginx_local` conserve le certificat et la clé aléatoire de test.
-  Nginx vérifie l'en-tête `X-API-Key` de `/classer`, le retire avant transmission
-  et limite cette route à 2 requêtes/s par IP avec une rafale de 4. Un accès
-  non autorisé reçoit 401 et un excès de débit 429. Les journaux d'accès de
-  Nginx et Uvicorn sont désactivés.
+```dotenv
+COMPOSE_FILE=docker-compose.yml;deploy/gpu.yml;deploy/cache.yml
+OLLAMA_MODEL=qwen2.5:0.5b
+OLLAMA_NUM_PARALLEL=4
+```
 
-### S1-02 · Essayer un message
+### Installer sur une autre machine
 
-En PowerShell, la commande de démonstration lit le JSON, vérifie le certificat
-et appelle Nginx sans afficher la clé.
+Prévoir Docker Engine avec Compose 2.30+ ou Docker Desktop. Le dépôt sans
+`.env` utilise le CPU et Qwen2.5-7B. La commande de démarrage construit
+l'image Ollama avec Qwen et BGE-M3. Internet est nécessaire pendant la
+préparation. L'API, Qdrant et Ollama utilisent ensuite des réseaux internes.
+Les mesures du rapport ont été effectuées avec **Qwen2.5-0.5B** sur GPU.
+
+Pour reproduire cette taille de modèle sans disposer du volume en cache,
+créer le fichier `.env` suivant avant la construction sur Windows avec GPU
+NVIDIA pris en charge par Docker.
+
+```dotenv
+COMPOSE_FILE=docker-compose.yml;deploy/gpu.yml
+OLLAMA_MODEL=qwen2.5:0.5b
+OLLAMA_NUM_PARALLEL=4
+```
+
+Sous Linux, séparer les chemins de `COMPOSE_FILE` par `:`. Sur CPU, omettre
+la ligne `COMPOSE_FILE`. Ajouter `deploy/cache.yml` uniquement si un volume
+existant contient les deux modèles avec leurs répertoires Ollama `blobs`,
+`manifests` et `manifests-v2`.
+
+### Accès depuis un téléphone sur un Wi-Fi de confiance
+
+Nginx sert `web/` en lecture seule et relaie `/api/` vers FastAPI. Le port
+8080 redirige vers le même hôte en HTTPS sur 8443. Les routes du parcours
+autorisent 20 requêtes/s par IP avec une rafale de 40. Les trois autres services
+ne publient aucun port. La clé de `/classer` reste dans le volume de Nginx.
+Le JWT de session et la prise en charge du micro relèvent des tickets du lot C.
+
+Le démarrage standard ne publie que sur `127.0.0.1`. Pour la démonstration
+sur téléphone, utiliser un réseau privé de confiance sans isolation des
+clients. Les commandes suivantes reprennent la configuration GPU et cache de
+ce PC. Adapter les fichiers `-f` aux variantes réellement utilisées.
+
+```powershell
+Get-NetIPConfiguration | Select-Object InterfaceAlias, IPv4Address
+$env:LAN_IP = "192.168.1.42"  # Remplacer par l'IPv4 Wi-Fi actuelle du PC
+docker compose -f docker-compose.yml -f deploy/gpu.yml -f deploy/cache.yml -f deploy/wifi.yml up -d --wait
+docker compose cp nginx:/etc/nginx/local/ca.pem ./.cache-secours-ca.crt
+docker compose exec -T nginx openssl x509 -in /etc/nginx/local/ca.pem -noout -fingerprint -sha256
+Write-Output "https://${env:LAN_IP}:8443"
+```
+
+1. Transférer uniquement le certificat public `.cache-secours-ca.crt` par un
+   canal de confiance. Vérifier son empreinte. Sur l'appareil de test, autoriser
+   temporairement cette autorité locale si nécessaire. Ne jamais exporter
+   `ca.key`, `key.pem` ou la clé API.
+2. Ouvrir l'URL affichée avec le téléphone sur le même Wi-Fi. Vérifier la
+   confiance HTTPS, l'autorisation GPS et la réception du bilan avec une
+   situation simulée. Ne pas utiliser les liens d'appel durant l'essai.
+3. Retirer l'autorité de test du téléphone après la démonstration. Revenir
+   à la publication locale avec les commandes suivantes. Le script ne modifie
+   aucune règle du pare-feu Windows.
+
+```powershell
+Remove-Item Env:LAN_IP
+docker compose up -d --wait
+```
+
+### Intégration du classement
+
+Le lot C peut appeler `await classer(Message(texte=texte), delai=10)` depuis
+`api.classification` et lire `.situation`. Les étiquettes sont
+`inconscience`, `arret_cardiaque`, `etouffement`, `hemorragie`, `brulure`,
+`avc`, `ambigu` et `hors_perimetre`. Le texte accepte 1 à 500 caractères.
+La route technique renvoie 422 pour une entrée invalide, 502 pour une
+sortie rejetée et 503 pour une indisponibilité. Le parcours fictif du lot C
+garde son repli de sprint 1 sur `inconscience` en cas de panne du classificateur.
+Ce repli devra être remplacé avant toute utilisation réelle.
 
 ```powershell
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-'{"texte":"Il est tombé et ne répond pas."}' | docker compose exec -T nginx classer
+'{"texte":"Aidez-moi vite !!!"}' | docker compose exec -T nginx classer
 ```
 
-La route technique `POST /classer` reçoit uniquement `texte` (1 à 500 caractères).
-Exemple de résultat attendu pour ce message, `{"situation":"inconscience"}`.
-Les quatre valeurs du contrat Sprint 1 sont `inconscience`, `arret_cardiaque`,
-`ambigu` et `hors_perimetre`.
+- [Presidio](api/confidentialite.py) masque les numéros et noms reconnus avant
+  la transmission aux modèles. Les journaux d'accès du proxy et d'Uvicorn
+  sont désactivés. La position n'entre pas dans la recherche.
+- [BGE-M3 et Qdrant](api/recherche.py) indexent les [exemples](api/exemples.py)
+  dans une collection dédiée. Le nom dépend du corpus pour éviter d'utiliser
+  un ancien vocabulaire lexical. Les fiches du lot B restent séparées.
+- [Qwen](api/classification.py) reçoit les candidats et des exemples proches.
+  Les [indices linguistiques](api/indices.py) et Pydantic encadrent le résultat.
+  Aucune réponse libre du modèle n'est affichée.
 
-Deux exemples fictifs au maximum sont sélectionnés par mots et paires de mots
-communs, en donnant plus de poids aux termes rares. Qwen choisit l’étiquette.
-Le schéma Pydantic contraint la [sortie structurée d’Ollama](https://docs.ollama.com/capabilities/structured-outputs)
-et valide ensuite le résultat. Toute réponse tronquée, étiquette inconnue,
-explication ou clé supplémentaire dans l'objet de classement est rejetée.
+### Rejouer les tests
 
-Pour le lot C, l'appel Python s'effectue dans le conteneur FastAPI.
+Sous PowerShell, depuis la racine du dépôt, avec les services prêts.
 
-```python
-from api.classification import Message, classer
-
-async def identifier(texte: str) -> str:
-    resultat = await classer(Message(texte=texte))
-    return resultat.situation
+```powershell
+.\tests\verifier.ps1
+docker compose exec -T api python -m pytest -q -p no:cacheprovider
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+docker compose exec -T api python -m tests.evaluation | Set-Content -Encoding utf8 tests/dernier_essai.csv
 ```
 
-Une entrée invalide lève `ValidationError` (422 sur la route technique).
-`SortieInvalide` (502) et `ModeleIndisponible` (503) signalent des échecs
-techniques distincts de `ambigu`. Cette route ne produit aucune consigne ; le
-parcours avec fiches et arbre est implémenté dans le lot B. Les routes
-`/session`, `/message`, `/reponse`,
-`/bilan` et l'interface restent au lot C.
+Les essais suivants se lancent l'un après l'autre sur l'hôte. Ils nécessitent
+Python 3.11+ pour les scripts Python et Node avec Playwright et Chrome pour
+la simulation mobile. Si Playwright est absent, installer la dépendance avec
+`npm install --no-save --package-lock=false playwright` avant les essais.
+Le script de capture démarre des sondes temporaires
+avec uniquement la capacité réseau `NET_RAW`. Préparer leur image avant de
+mesurer. Aucun paquet brut n'est enregistré dans le dépôt.
+
+```powershell
+python tests/charge.py
+node tests/mobile.cjs
+docker build -t secours-capture:s2 -f deploy/capture.Dockerfile deploy
+python tests/confidentialite.py
+```
+
+La variante `node tests/mobile.cjs chemin/temoin-fictif.wav` nécessite le micro
+du lot C, un enregistrement MediaRecorder et la lecture par une balise audio.
+Elle utilise un microphone simulé avec le fichier WAV. Le sélecteur du bouton
+et la durée sont réglables par `SELECTEUR_MICRO` et `DUREE_AUDIO_MS`. Aucun
+temps vocal n'est déduit des résultats écrits.
+
+### Références techniques
+
+La [recherche hybride de Qdrant](https://api.qdrant.tech/api-reference/search/query-points)
+combine deux listes de résultats. Les [vecteurs Ollama](https://docs.ollama.com/api/embed)
+sont calculés localement. Le mode Wi-Fi utilise HTTPS pour la
+[géolocalisation du navigateur](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API).
+Le vocabulaire des exemples reprend les termes descriptifs de la
+[Croix-Rouge française](https://www.croix-rouge.fr/les-gestes-de-premiers-secours/arret-cardiaque)
+et de [l'Assurance Maladie](https://www.ameli.fr/assure/sante/urgence/pathologies/avc).
+Ces références ne constituent pas une validation clinique du classificateur.
 
 ### Lot B · Socle technique en cours
 
@@ -129,40 +197,3 @@ référence et les limites d'adaptation sont consignées dans
 `data/protocoles/sources.json`.
 
 Les tests ciblés sont `python -m unittest tests.test_graph tests.test_protocol_store -v`.
-
-### Rejouer les essais
-
-```powershell
-.\tests\verifier.ps1
-docker compose exec -T api python -m unittest discover -s tests -v
-[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-docker compose exec -T api python -m tests.benchmark | Set-Content -Encoding utf8 tests/dernier_essai.csv
-```
-
-Les tests unitaires simulent Ollama. Le second appel utilise le vrai modèle
-pour les [20 messages français](tests/messages_fr.csv). Les durées mesurent
-un aller-retour HTTP local vers FastAPI, Pydantic et Ollama inclus, hors
-Nginx et interface. La première requête est conservée. Voir les
-[mesures et limites de l'essai](tests/resultats.md).
-
-### Choisir un modèle ou un GPU
-
-Sur un autre poste, créer si besoin un fichier `.env` à la racine puis relancer
-la commande de construction. Sans ce fichier le démarrage standard utilise le CPU.
-Exemple pour Qwen2.5-14B et un GPU NVIDIA compatible avec Docker sous Windows.
-
-```dotenv
-OLLAMA_MODEL=qwen2.5:14b
-COMPOSE_FILE=docker-compose.yml;deploy/gpu.yml
-```
-
-Pour reproduire la variante locale sans téléchargement des poids, le volume
-Docker indiqué doit déjà contenir les répertoires `blobs`, `manifests` et
-`manifests-v2` du modèle. Sous Linux, remplacer les points-virgules de
-`COMPOSE_FILE` par des deux-points.
-
-```dotenv
-OLLAMA_MODEL=qwen2.5:0.5b
-OLLAMA_VOLUME=assistant-secours-ia-modeles
-COMPOSE_FILE=docker-compose.yml;deploy/gpu.yml;deploy/cache.yml
-```

@@ -12,5 +12,7 @@ RUN set -eu; \
     trap 'kill "$pid" || true' EXIT; \
     until ollama list >/dev/null 2>&1; do kill -0 "$pid"; sleep 1; done; \
     ollama pull "$MODEL" > /tmp/pull.log 2>&1 || { tail -c 1200 /tmp/pull.log; exit 1; }; \
+    ollama pull bge-m3 > /tmp/pull.log 2>&1 || { tail -c 1200 /tmp/pull.log; exit 1; }; \
+    ollama show bge-m3; \
     ollama show "$MODEL"; \
     rm -rf /tmp/ollama-build /tmp/pull.log

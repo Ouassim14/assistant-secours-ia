@@ -1,0 +1,23 @@
+{
+  "debut_utc": "2026-12-31T11:25:58.564883+00:00",
+  "parcours": 30,
+  "traces_identifiantes": 0,
+  "capture": {
+    "nginx": {
+      "paquets_sortants": 989,
+      "externes": 0
+    },
+    "api": {
+      "paquets_sortants": 1198,
+      "externes": 0
+    },
+    "ollama": {
+      "paquets_sortants": 340,
+      "externes": 0
+    },
+    "qdrant": {
+      "paquets_sortants": 225,
+      "externes": 0
+    }
+  }
+}
