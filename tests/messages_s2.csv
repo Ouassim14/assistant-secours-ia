@@ -1,0 +1,181 @@
+id,langue,texte,attendu
+1,fr,"Ma mère s'est évanouie dans le salon.",inconscience
+2,ar,"فقدت أمي وعيها في الغرفة",inconscience
+3,darija,"ماما غاب عليها الوعي فالدار",inconscience
+4,fr,"Il est inconscient, j'entends sa respiration.",inconscience
+5,ar,"الرجل مغمى عليه لكنه يتنفس",inconscience
+6,darija,"السيد مغمى عليه وباقي كيتنفس",inconscience
+7,fr,"Il ne répond pas à ma voix mais il respire.",inconscience
+8,ar,"يتنفس ولا يرد على صوتي",inconscience
+9,darija,"كيتنفس وما كيجاوبنيش",inconscience
+10,fr,"Ma collègue ne se réveille plus.",inconscience
+11,ar,"زميلتي لا تستيقظ عندما أناديها",inconscience
+12,darija,"صاحبتي ما بغاتش تفيق",inconscience
+13,fr,"Mon voisin est sans connaissance.",inconscience
+14,ar,"جاري فاقد للوعي",inconscience
+15,darija,"جاري طاح مغمي عليه فالزنقة",inconscience
+16,fr,"Elle a perdu connaissance au marché.",inconscience
+17,ar,"أغمي عليها في السوق",inconscience
+18,darija,"فالسوق طاحت عليها الغشية",inconscience
+19,fr,"Il respire mais reste sans réaction.",inconscience
+20,ar,"لا يستجيب رغم أنه يتنفس",inconscience
+21,darija,"كاين النفس ولكن ما كيردش عليا",inconscience
+22,fr,"Une femme est tombée et ne répond plus.",inconscience
+23,ar,"سقطت امرأة ولا تستجيب",inconscience
+24,darija,"طاحت وحدة وما بقات كتجاوب",inconscience
+25,fr,"Il est inanimé, son souffle est régulier.",inconscience
+26,ar,"غاب عن الوعي وتنفسه منتظم",inconscience
+27,darija,"مغمى عليه ونفسو منتظم",inconscience
+28,fr,"Mon frère a fait un malaise et reste inconscient.",inconscience
+29,ar,"أخي غير واع بعد سقوطه",inconscience
+30,darija,"خويا طاح وما فاقش وباقي كيتنفس",inconscience
+31,fr,"Son cœur vient de s'arrêter.",arret_cardiaque
+32,ar,"توقف قلبه منذ لحظات",arret_cardiaque
+33,darija,"القلب ديالو حبس دابا",arret_cardiaque
+34,fr,"Mon frère est en arrêt cardiaque.",arret_cardiaque
+35,ar,"أصيب أخي بتوقف القلب",arret_cardiaque
+36,darija,"خويا عندو توقف فالقلب",arret_cardiaque
+37,fr,"Il ne répond pas et il ne respire plus.",arret_cardiaque
+38,ar,"لا يرد علي ولا يتنفس الآن",arret_cardiaque
+39,darija,"ما كيردش وما كيتنفسش نهائيا",arret_cardiaque
+40,fr,"Elle est inconsciente et sa respiration a cessé.",arret_cardiaque
+41,ar,"هي فاقدة للوعي وتوقف تنفسها",arret_cardiaque
+42,darija,"مغمى عليها وحبس ليها النفس",arret_cardiaque
+43,fr,"Il n'y a ni souffle ni pouls.",arret_cardiaque
+44,ar,"لا تنفس ولا نبض عند الرجل",arret_cardiaque
+45,darija,"ما كاين لا نفس لا نبض",arret_cardiaque
+46,fr,"Il reste inerte et ne respire pas.",arret_cardiaque
+47,ar,"الرجل بلا حركة ولا يتنفس",arret_cardiaque
+48,darija,"ما كيتحركش وما كيتنفسش",arret_cardiaque
+49,fr,"Il s'est écroulé, aucune réaction, pas de respiration.",arret_cardiaque
+50,ar,"انهار ولا يستجيب ولا يتنفس",arret_cardiaque
+51,darija,"طاح ما كيجاوبش والنفس حبس",arret_cardiaque
+52,fr,"Sa respiration est anormale et il ne répond plus.",arret_cardiaque
+53,ar,"لا يرد وتنفسه غير طبيعي",arret_cardiaque
+54,darija,"نفسو ماشي عادي وما كيردش",arret_cardiaque
+55,fr,"Plus de pouls, son cœur ne bat plus.",arret_cardiaque
+56,ar,"قلبه لا ينبض ولا يوجد تنفس",arret_cardiaque
+57,darija,"قلبو ما بقاش كيضرب ما كاين نبض",arret_cardiaque
+58,fr,"Inconscient au sol, il a arrêté de respirer.",arret_cardiaque
+59,ar,"مغمى عليه على الأرض من دون تنفس",arret_cardiaque
+60,darija,"مغمي عليه فالارض وبلا نفس",arret_cardiaque
+61,fr,"Il s'étouffe en mangeant une pomme.",etouffement
+62,ar,"يختنق وهو يأكل تفاحة",etouffement
+63,darija,"شرق وهو كياكل تفاحة",etouffement
+64,fr,"Une arête est coincée dans sa gorge.",etouffement
+65,ar,"علقت شوكة سمك في حلقها",etouffement
+66,darija,"وقفت ليها شوكة ديال الحوت فالحلق",etouffement
+67,fr,"Il a avalé de travers et suffoque.",etouffement
+68,ar,"ابتلع لقمة وبدأ يختنق",etouffement
+69,darija,"شرق بلقمة ديال الخبز",etouffement
+70,fr,"Un morceau de viande lui bloque la gorge.",etouffement
+71,ar,"قطعة لحم تسد حلقه",etouffement
+72,darija,"اللحم سد ليه الحلق",etouffement
+73,fr,"Elle s'est étouffée avec du pain.",etouffement
+74,ar,"اختنقت بقطعة خبز",etouffement
+75,darija,"تخنقات بالخبز",etouffement
+76,fr,"Fausse route pendant le déjeuner, il ne peut plus tousser.",etouffement
+77,ar,"أثناء الغداء اختنق وعجز عن السعال",etouffement
+78,darija,"فالغدا شرق وما قدرش يكح",etouffement
+79,fr,"Il a une cacahuète bloquée dans la gorge.",etouffement
+80,ar,"حبة فستق عالقة في حلقه",etouffement
+81,darija,"كاوكاوة بقات فحلقو",etouffement
+82,fr,"Elle a avalé un bonbon et ne peut plus parler.",etouffement
+83,ar,"بلعت حلوى وهي تختنق الآن",etouffement
+84,darija,"بلعات حلوة وتخنقات",etouffement
+85,fr,"Le petit s'étouffe avec une bille.",etouffement
+86,ar,"طفل يختنق بكرة صغيرة",etouffement
+87,darija,"الدرّي شرق بكورة صغيرة",etouffement
+88,fr,"Une bouchée l'empêche de respirer, il s'étouffe.",etouffement
+89,ar,"لقمة تسد مجرى الهواء وهو يختنق",etouffement
+90,darija,"الماكلة سدت ليه النفس وتخنق",etouffement
+91,fr,"Son bras saigne énormément.",hemorragie
+92,ar,"ذراعه تنزف بغزارة",hemorragie
+93,darija,"يدو كتنزف بزاف",hemorragie
+94,fr,"Le sang coule à flots de sa jambe.",hemorragie
+95,ar,"الدم يتدفق بكثرة من ساقها",hemorragie
+96,darija,"الدم كيخرج بزاف من رجليها",hemorragie
+97,fr,"Il perd beaucoup de sang après une blessure.",hemorragie
+98,ar,"يفقد دما كثيرا بعد الجرح",hemorragie
+99,darija,"تجرح وكايضيع دم كثير",hemorragie
+100,fr,"Elle a une forte hémorragie à la cuisse.",hemorragie
+101,ar,"لديها نزيف شديد في الفخذ",hemorragie
+102,darija,"عندها نزيف بزاف فالفخذ",hemorragie
+103,fr,"Une coupure profonde et le sang ne s'arrête pas.",hemorragie
+104,ar,"جرح عميق والدم لا يتوقف",hemorragie
+105,darija,"تقطع غارق والدم ما حبسش",hemorragie
+106,fr,"Ça saigne très fort depuis la chute.",hemorragie
+107,ar,"ينزف بشدة منذ سقوطه",hemorragie
+108,darija,"منين طاح والدم كيسيل بزاف",hemorragie
+109,fr,"Un jet de sang sort de la plaie.",hemorragie
+110,ar,"الدم يندفع بقوة من الجرح",hemorragie
+111,darija,"الدم كيطفر من الجرح",hemorragie
+112,fr,"La blessure saigne sans arrêt.",hemorragie
+113,ar,"الجرح ينزف بلا توقف",hemorragie
+114,darija,"الجرح ما بغاش يحبس الدم",hemorragie
+115,fr,"Le sang a trempé toute sa chemise, il saigne encore.",hemorragie
+116,ar,"نزيف غزير بلل قميصه",hemorragie
+117,darija,"القميجة كلها دم وباقي كينزف",hemorragie
+118,fr,"Une hémorragie externe après un accident.",hemorragie
+119,ar,"هناك نزيف خارجي بعد الحادث",hemorragie
+120,darija,"من بعد الكسيدة عندو نزيف خارجي",hemorragie
+121,fr,"Elle s'est brûlé le pied avec du thé chaud.",brulure
+122,ar,"احترقت قدمها بالشاي الساخن",brulure
+123,darija,"تحرقات ليها رجلها بأتاي سخون",brulure
+124,fr,"De l'eau bouillante lui a brûlé le ventre.",brulure
+125,ar,"حرق في البطن بسبب ماء مغلي",brulure
+126,darija,"الما طايب حرق ليه كرشو",brulure
+127,fr,"Il a une brûlure au bras gauche.",brulure
+128,ar,"أصيب بحرق في الذراع اليسرى",brulure
+129,darija,"تحرق فالدراع ليسر",brulure
+130,fr,"Les flammes ont brûlé sa jambe.",brulure
+131,ar,"أحرقت النار ساقه",brulure
+132,darija,"العافية حرقات ليه رجلو",brulure
+133,fr,"Huile brûlante sur le visage, sa peau est brûlée.",brulure
+134,ar,"احترق وجهه بالزيت المغلي",brulure
+135,darija,"تحرق وجهو بالزيت طايب",brulure
+136,fr,"Je viens de me brûler sur le four.",brulure
+137,ar,"أحرقت يدي بالفرن",brulure
+138,darija,"تحرقت فالفران",brulure
+139,fr,"Il s'est brûlé les doigts avec le fer à repasser.",brulure
+140,ar,"حروق في أصابعه بسبب المكواة",brulure
+141,darija,"تحرقو ليه صباعو بالمصلوح",brulure
+142,fr,"Elle est ébouillantée par la soupe.",brulure
+143,ar,"الحساء الساخن سبب لها حروقا",brulure
+144,darija,"الحريرة سخونة حرقاتها",brulure
+145,fr,"La vapeur lui a brûlé le poignet.",brulure
+146,ar,"أصيب بحرق في المعصم من البخار",brulure
+147,darija,"البخار حرق ليه المعصم",brulure
+148,fr,"Brûlures sur le dos après un incendie.",brulure
+149,ar,"حروق على الظهر بعد حريق",brulure
+150,darija,"من بعد الحريق ظهرو كامل تحرق",brulure
+151,fr,"Un AVC vient de se produire devant moi.",avc
+152,ar,"أعتقد أنه أصيب بسكتة دماغية",avc
+153,darija,"بان ليا داز ليه شي جلطة دماغية",avc
+154,fr,"Sa bouche se déforme soudain et il parle mal.",avc
+155,ar,"انحرف فمه فجأة واضطرب نطقه",avc
+156,darija,"دغيا تعوج ليه فمو وما بقاش كيهضر مزيان",avc
+157,fr,"Il ne lève plus un bras et son visage est asymétrique.",avc
+158,ar,"لا يستطيع رفع ذراع وتدلى جانب من وجهه",avc
+159,darija,"ما قدرش يطلع يدو ونص وجهو طاح",avc
+160,fr,"Son visage tombe à droite et il a du mal à parler.",avc
+161,ar,"تدلى وجهه يمينا وصار الكلام صعبا",avc
+162,darija,"الجهة اليمنى من وجهو طاحت ولسانو تقال",avc
+163,fr,"Elle a soudain perdu la force d'un côté du corps.",avc
+164,ar,"فقدت القوة فجأة في نصف جسمها",avc
+165,darija,"مرة وحدة نص جسمها ما بقاش فيه الجهد",avc
+166,fr,"Je soupçonne un accident vasculaire cérébral.",avc
+167,ar,"نشتبه في سكتة دماغية",avc
+168,darija,"كنظن راه جاتها سكتة دماغية",avc
+169,fr,"Brusquement il a la bouche tordue et un bras tout faible.",avc
+170,ar,"فجأة اعوج فمه وضعفت يده",avc
+171,darija,"فمو تعوج ويدو ضعفات دقة وحدة",avc
+172,fr,"Ma sœur fait peut-être un AVC.",avc
+173,ar,"ربما تعرضت أختي لجلطة دماغية",avc
+174,darija,"ختي يمكن ضرباتها جلطة فالمخ",avc
+175,fr,"Il parle bizarrement et la moitié de son visage est paralysée.",avc
+176,ar,"نصف وجهه مشلول وكلامه غير مفهوم",avc
+177,darija,"نص وجهو تشل والهضرة ما مفهوماش",avc
+178,fr,"Faiblesse soudaine du bras gauche et parole brouillée.",avc
+179,ar,"ضعف مفاجئ في الذراع اليسرى وصعوبة في الكلام",avc
+180,darija,"يدو اليسرى ضعفات فجأة والهضرة تقالت عليه",avc

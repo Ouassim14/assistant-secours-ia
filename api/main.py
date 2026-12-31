@@ -1,6 +1,5 @@
 """Socle FastAPI du lot A. Les routes du parcours appartiennent au lot C."""
 
-import os
 from contextlib import asynccontextmanager
 
 import httpx
@@ -17,12 +16,14 @@ from api.classification import (
     SortieInvalide,
     classer,
 )
-
-QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333")
+from api.parcours import router as routeur_parcours
+from api.recherche import BASE, EMBED_MODEL, QDRANT_URL, indexer
 
 
 @asynccontextmanager
 async def demarrage(app: FastAPI):
+    async with httpx.AsyncClient(timeout=240, trust_env=False) as client:
+        await indexer(client)
     # Charger les poids seuls ne prépare pas la première inférence sur GPU.
     # Attendre une vraie sortie conforme avant d'accepter les messages.
     await classer(Message(texte="Ceci est un test de démarrage."), delai=240)
@@ -30,6 +31,7 @@ async def demarrage(app: FastAPI):
 
 
 app = FastAPI(lifespan=demarrage, docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(routeur_parcours)
 
 
 def erreur(statut: int, code: str, message: str) -> JSONResponse:
@@ -46,8 +48,10 @@ async def sante():
     try:
         async with httpx.AsyncClient(timeout=2, trust_env=False) as client:
             (await client.get(f"{QDRANT_URL}/readyz")).raise_for_status()
-            modele = await client.post(f"{OLLAMA_URL}/api/show", json={"model": OLLAMA_MODEL})
-            modele.raise_for_status()
+            (await client.get(BASE)).raise_for_status()
+            for nom in (OLLAMA_MODEL, EMBED_MODEL):
+                modele = await client.post(f"{OLLAMA_URL}/api/show", json={"model": nom})
+                modele.raise_for_status()
     except httpx.HTTPError:
         return erreur(503, "service_indisponible", "Un service interne est indisponible.")
     return {"status": "ok"}

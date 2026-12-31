@@ -1,7 +1,14 @@
 **
 !api/
 !api/*.py
+!api/graph/
+!api/graph/*.py
 !api/requirements.txt
 !tests/
 !tests/*.py
 !tests/messages_fr.csv
+!tests/messages_s2.csv
+!tests/confidentialite.csv
+!data/
+!data/protocoles/
+!data/protocoles/*.json

@@ -1,0 +1,181 @@
+id,langue,texte,attendu,modele,obtenu,http,correct,duree_ms
+1,fr,Ma mère s'est évanouie dans le salon.,inconscience,qwen2.5:0.5b,inconscience,200,1,1447.6
+2,ar,فقدت أمي وعيها في الغرفة,inconscience,qwen2.5:0.5b,inconscience,200,1,1516.8
+3,darija,ماما غاب عليها الوعي فالدار,inconscience,qwen2.5:0.5b,inconscience,200,1,1479.2
+4,fr,"Il est inconscient, j'entends sa respiration.",inconscience,qwen2.5:0.5b,inconscience,200,1,1518.2
+5,ar,الرجل مغمى عليه لكنه يتنفس,inconscience,qwen2.5:0.5b,inconscience,200,1,427.0
+6,darija,السيد مغمى عليه وباقي كيتنفس,inconscience,qwen2.5:0.5b,inconscience,200,1,396.1
+7,fr,Il ne répond pas à ma voix mais il respire.,inconscience,qwen2.5:0.5b,inconscience,200,1,383.0
+8,ar,يتنفس ولا يرد على صوتي,inconscience,qwen2.5:0.5b,inconscience,200,1,379.8
+9,darija,كيتنفس وما كيجاوبنيش,inconscience,qwen2.5:0.5b,inconscience,200,1,424.9
+10,fr,Ma collègue ne se réveille plus.,inconscience,qwen2.5:0.5b,inconscience,200,1,421.4
+11,ar,زميلتي لا تستيقظ عندما أناديها,inconscience,qwen2.5:0.5b,inconscience,200,1,401.9
+12,darija,صاحبتي ما بغاتش تفيق,inconscience,qwen2.5:0.5b,inconscience,200,1,432.7
+13,fr,Mon voisin est sans connaissance.,inconscience,qwen2.5:0.5b,inconscience,200,1,446.5
+14,ar,جاري فاقد للوعي,inconscience,qwen2.5:0.5b,inconscience,200,1,446.0
+15,darija,جاري طاح مغمي عليه فالزنقة,inconscience,qwen2.5:0.5b,inconscience,200,1,446.2
+16,fr,Elle a perdu connaissance au marché.,inconscience,qwen2.5:0.5b,inconscience,200,1,446.2
+17,ar,أغمي عليها في السوق,inconscience,qwen2.5:0.5b,inconscience,200,1,463.2
+18,darija,فالسوق طاحت عليها الغشية,inconscience,qwen2.5:0.5b,inconscience,200,1,463.0
+19,fr,Il respire mais reste sans réaction.,inconscience,qwen2.5:0.5b,inconscience,200,1,484.0
+20,ar,لا يستجيب رغم أنه يتنفس,inconscience,qwen2.5:0.5b,inconscience,200,1,453.4
+21,darija,كاين النفس ولكن ما كيردش عليا,inconscience,qwen2.5:0.5b,inconscience,200,1,414.6
+22,fr,Une femme est tombée et ne répond plus.,inconscience,qwen2.5:0.5b,inconscience,200,1,414.3
+23,ar,سقطت امرأة ولا تستجيب,inconscience,qwen2.5:0.5b,inconscience,200,1,418.7
+24,darija,طاحت وحدة وما بقات كتجاوب,inconscience,qwen2.5:0.5b,inconscience,200,1,392.1
+25,fr,"Il est inanimé, son souffle est régulier.",inconscience,qwen2.5:0.5b,inconscience,200,1,325.8
+26,ar,غاب عن الوعي وتنفسه منتظم,inconscience,qwen2.5:0.5b,inconscience,200,1,325.7
+27,darija,مغمى عليه ونفسو منتظم,inconscience,qwen2.5:0.5b,inconscience,200,1,325.9
+28,fr,Mon frère a fait un malaise et reste inconscient.,inconscience,qwen2.5:0.5b,inconscience,200,1,327.9
+29,ar,أخي غير واع بعد سقوطه,inconscience,qwen2.5:0.5b,inconscience,200,1,357.8
+30,darija,خويا طاح وما فاقش وباقي كيتنفس,inconscience,qwen2.5:0.5b,inconscience,200,1,360.1
+31,fr,Son cœur vient de s'arrêter.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,483.6
+32,ar,توقف قلبه منذ لحظات,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,483.2
+33,darija,القلب ديالو حبس دابا,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,421.3
+34,fr,Mon frère est en arrêt cardiaque.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,419.3
+35,ar,أصيب أخي بتوقف القلب,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,296.6
+36,darija,خويا عندو توقف فالقلب,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,299.3
+37,fr,Il ne répond pas et il ne respire plus.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,416.9
+38,ar,لا يرد علي ولا يتنفس الآن,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,433.7
+39,darija,ما كيردش وما كيتنفسش نهائيا,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,415.9
+40,fr,Elle est inconsciente et sa respiration a cessé.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,422.0
+41,ar,هي فاقدة للوعي وتوقف تنفسها,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,461.6
+42,darija,مغمى عليها وحبس ليها النفس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,454.2
+43,fr,Il n'y a ni souffle ni pouls.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,484.8
+44,ar,لا تنفس ولا نبض عند الرجل,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,467.6
+45,darija,ما كاين لا نفس لا نبض,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,458.0
+46,fr,Il reste inerte et ne respire pas.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,452.2
+47,ar,الرجل بلا حركة ولا يتنفس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,413.1
+48,darija,ما كيتحركش وما كيتنفسش,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,439.1
+49,fr,"Il s'est écroulé, aucune réaction, pas de respiration.",arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,392.8
+50,ar,انهار ولا يستجيب ولا يتنفس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,395.6
+51,darija,طاح ما كيجاوبش والنفس حبس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,392.2
+52,fr,Sa respiration est anormale et il ne répond plus.,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,398.3
+53,ar,لا يرد وتنفسه غير طبيعي,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,428.0
+54,darija,نفسو ماشي عادي وما كيردش,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,419.1
+55,fr,"Plus de pouls, son cœur ne bat plus.",arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,419.9
+56,ar,قلبه لا ينبض ولا يوجد تنفس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,427.6
+57,darija,قلبو ما بقاش كيضرب ما كاين نبض,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,401.6
+58,fr,"Inconscient au sol, il a arrêté de respirer.",arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,401.0
+59,ar,مغمى عليه على الأرض من دون تنفس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,439.8
+60,darija,مغمي عليه فالارض وبلا نفس,arret_cardiaque,qwen2.5:0.5b,arret_cardiaque,200,1,400.4
+61,fr,Il s'étouffe en mangeant une pomme.,etouffement,qwen2.5:0.5b,etouffement,200,1,399.1
+62,ar,يختنق وهو يأكل تفاحة,etouffement,qwen2.5:0.5b,etouffement,200,1,399.1
+63,darija,شرق وهو كياكل تفاحة,etouffement,qwen2.5:0.5b,etouffement,200,1,362.9
+64,fr,Une arête est coincée dans sa gorge.,etouffement,qwen2.5:0.5b,etouffement,200,1,396.6
+65,ar,علقت شوكة سمك في حلقها,etouffement,qwen2.5:0.5b,etouffement,200,1,471.2
+66,darija,وقفت ليها شوكة ديال الحوت فالحلق,etouffement,qwen2.5:0.5b,etouffement,200,1,488.3
+67,fr,Il a avalé de travers et suffoque.,etouffement,qwen2.5:0.5b,etouffement,200,1,504.7
+68,ar,ابتلع لقمة وبدأ يختنق,etouffement,qwen2.5:0.5b,etouffement,200,1,469.1
+69,darija,شرق بلقمة ديال الخبز,etouffement,qwen2.5:0.5b,etouffement,200,1,409.2
+70,fr,Un morceau de viande lui bloque la gorge.,etouffement,qwen2.5:0.5b,etouffement,200,1,402.8
+71,ar,قطعة لحم تسد حلقه,etouffement,qwen2.5:0.5b,etouffement,200,1,386.5
+72,darija,اللحم سد ليه الحلق,etouffement,qwen2.5:0.5b,etouffement,200,1,384.3
+73,fr,Elle s'est étouffée avec du pain.,etouffement,qwen2.5:0.5b,etouffement,200,1,341.9
+74,ar,اختنقت بقطعة خبز,etouffement,qwen2.5:0.5b,etouffement,200,1,330.2
+75,darija,تخنقات بالخبز,etouffement,qwen2.5:0.5b,etouffement,200,1,330.3
+76,fr,"Fausse route pendant le déjeuner, il ne peut plus tousser.",etouffement,qwen2.5:0.5b,etouffement,200,1,360.3
+77,ar,أثناء الغداء اختنق وعجز عن السعال,etouffement,qwen2.5:0.5b,etouffement,200,1,363.9
+78,darija,فالغدا شرق وما قدرش يكح,etouffement,qwen2.5:0.5b,etouffement,200,1,363.7
+79,fr,Il a une cacahuète bloquée dans la gorge.,etouffement,qwen2.5:0.5b,etouffement,200,1,363.5
+80,ar,حبة فستق عالقة في حلقه,etouffement,qwen2.5:0.5b,etouffement,200,1,358.7
+81,darija,كاوكاوة بقات فحلقو,etouffement,qwen2.5:0.5b,etouffement,200,1,405.6
+82,fr,Elle a avalé un bonbon et ne peut plus parler.,etouffement,qwen2.5:0.5b,etouffement,200,1,421.8
+83,ar,بلعت حلوى وهي تختنق الآن,etouffement,qwen2.5:0.5b,etouffement,200,1,422.7
+84,darija,بلعات حلوة وتخنقات,etouffement,qwen2.5:0.5b,etouffement,200,1,424.9
+85,fr,Le petit s'étouffe avec une bille.,etouffement,qwen2.5:0.5b,etouffement,200,1,385.1
+86,ar,طفل يختنق بكرة صغيرة,etouffement,qwen2.5:0.5b,etouffement,200,1,369.8
+87,darija,الدرّي شرق بكورة صغيرة,etouffement,qwen2.5:0.5b,etouffement,200,1,366.5
+88,fr,"Une bouchée l'empêche de respirer, il s'étouffe.",etouffement,qwen2.5:0.5b,etouffement,200,1,364.5
+89,ar,لقمة تسد مجرى الهواء وهو يختنق,etouffement,qwen2.5:0.5b,etouffement,200,1,341.5
+90,darija,الماكلة سدت ليه النفس وتخنق,etouffement,qwen2.5:0.5b,etouffement,200,1,342.5
+91,fr,Son bras saigne énormément.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,415.9
+92,ar,ذراعه تنزف بغزارة,hemorragie,qwen2.5:0.5b,hemorragie,200,1,389.9
+93,darija,يدو كتنزف بزاف,hemorragie,qwen2.5:0.5b,hemorragie,200,1,335.1
+94,fr,Le sang coule à flots de sa jambe.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,335.9
+95,ar,الدم يتدفق بكثرة من ساقها,hemorragie,qwen2.5:0.5b,hemorragie,200,1,264.5
+96,darija,الدم كيخرج بزاف من رجليها,hemorragie,qwen2.5:0.5b,hemorragie,200,1,300.6
+97,fr,Il perd beaucoup de sang après une blessure.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,337.4
+98,ar,يفقد دما كثيرا بعد الجرح,hemorragie,qwen2.5:0.5b,hemorragie,200,1,335.6
+99,darija,تجرح وكايضيع دم كثير,hemorragie,qwen2.5:0.5b,hemorragie,200,1,361.3
+100,fr,Elle a une forte hémorragie à la cuisse.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,325.8
+101,ar,لديها نزيف شديد في الفخذ,hemorragie,qwen2.5:0.5b,hemorragie,200,1,340.9
+102,darija,عندها نزيف بزاف فالفخذ,hemorragie,qwen2.5:0.5b,hemorragie,200,1,336.9
+103,fr,Une coupure profonde et le sang ne s'arrête pas.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,312.1
+104,ar,جرح عميق والدم لا يتوقف,hemorragie,qwen2.5:0.5b,hemorragie,200,1,358.6
+105,darija,تقطع غارق والدم ما حبسش,hemorragie,qwen2.5:0.5b,hemorragie,200,1,335.9
+106,fr,Ça saigne très fort depuis la chute.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,335.0
+107,ar,ينزف بشدة منذ سقوطه,hemorragie,qwen2.5:0.5b,hemorragie,200,1,349.6
+108,darija,منين طاح والدم كيسيل بزاف,hemorragie,qwen2.5:0.5b,hemorragie,200,1,330.9
+109,fr,Un jet de sang sort de la plaie.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,338.2
+110,ar,الدم يندفع بقوة من الجرح,hemorragie,qwen2.5:0.5b,hemorragie,200,1,364.6
+111,darija,الدم كيطفر من الجرح,hemorragie,qwen2.5:0.5b,hemorragie,200,1,350.3
+112,fr,La blessure saigne sans arrêt.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,351.0
+113,ar,الجرح ينزف بلا توقف,hemorragie,qwen2.5:0.5b,hemorragie,200,1,354.0
+114,darija,الجرح ما بغاش يحبس الدم,hemorragie,qwen2.5:0.5b,hemorragie,200,1,352.3
+115,fr,"Le sang a trempé toute sa chemise, il saigne encore.",hemorragie,qwen2.5:0.5b,hemorragie,200,1,348.4
+116,ar,نزيف غزير بلل قميصه,hemorragie,qwen2.5:0.5b,hemorragie,200,1,352.8
+117,darija,القميجة كلها دم وباقي كينزف,hemorragie,qwen2.5:0.5b,hemorragie,200,1,361.0
+118,fr,Une hémorragie externe après un accident.,hemorragie,qwen2.5:0.5b,hemorragie,200,1,338.9
+119,ar,هناك نزيف خارجي بعد الحادث,hemorragie,qwen2.5:0.5b,hemorragie,200,1,338.0
+120,darija,من بعد الكسيدة عندو نزيف خارجي,hemorragie,qwen2.5:0.5b,hemorragie,200,1,335.9
+121,fr,Elle s'est brûlé le pied avec du thé chaud.,brulure,qwen2.5:0.5b,brulure,200,1,308.7
+122,ar,احترقت قدمها بالشاي الساخن,brulure,qwen2.5:0.5b,brulure,200,1,309.1
+123,darija,تحرقات ليها رجلها بأتاي سخون,brulure,qwen2.5:0.5b,brulure,200,1,309.5
+124,fr,De l'eau bouillante lui a brûlé le ventre.,brulure,qwen2.5:0.5b,brulure,200,1,315.3
+125,ar,حرق في البطن بسبب ماء مغلي,brulure,qwen2.5:0.5b,brulure,200,1,298.1
+126,darija,الما طايب حرق ليه كرشو,brulure,qwen2.5:0.5b,brulure,200,1,298.7
+127,fr,Il a une brûlure au bras gauche.,brulure,qwen2.5:0.5b,brulure,200,1,339.5
+128,ar,أصيب بحرق في الذراع اليسرى,brulure,qwen2.5:0.5b,brulure,200,1,306.6
+129,darija,تحرق فالدراع ليسر,brulure,qwen2.5:0.5b,brulure,200,1,369.1
+130,fr,Les flammes ont brûlé sa jambe.,brulure,qwen2.5:0.5b,brulure,200,1,361.0
+131,ar,أحرقت النار ساقه,brulure,qwen2.5:0.5b,brulure,200,1,323.0
+132,darija,العافية حرقات ليه رجلو,brulure,qwen2.5:0.5b,brulure,200,1,328.4
+133,fr,"Huile brûlante sur le visage, sa peau est brûlée.",brulure,qwen2.5:0.5b,brulure,200,1,336.7
+134,ar,احترق وجهه بالزيت المغلي,brulure,qwen2.5:0.5b,brulure,200,1,381.0
+135,darija,تحرق وجهو بالزيت طايب,brulure,qwen2.5:0.5b,brulure,200,1,332.9
+136,fr,Je viens de me brûler sur le four.,brulure,qwen2.5:0.5b,brulure,200,1,376.6
+137,ar,أحرقت يدي بالفرن,brulure,qwen2.5:0.5b,brulure,200,1,365.6
+138,darija,تحرقت فالفران,brulure,qwen2.5:0.5b,brulure,200,1,365.0
+139,fr,Il s'est brûlé les doigts avec le fer à repasser.,brulure,qwen2.5:0.5b,brulure,200,1,317.9
+140,ar,حروق في أصابعه بسبب المكواة,brulure,qwen2.5:0.5b,brulure,200,1,320.5
+141,darija,تحرقو ليه صباعو بالمصلوح,brulure,qwen2.5:0.5b,brulure,200,1,386.9
+142,fr,Elle est ébouillantée par la soupe.,brulure,qwen2.5:0.5b,brulure,200,1,386.6
+143,ar,الحساء الساخن سبب لها حروقا,brulure,qwen2.5:0.5b,brulure,200,1,359.7
+144,darija,الحريرة سخونة حرقاتها,brulure,qwen2.5:0.5b,brulure,200,1,357.4
+145,fr,La vapeur lui a brûlé le poignet.,brulure,qwen2.5:0.5b,brulure,200,1,315.0
+146,ar,أصيب بحرق في المعصم من البخار,brulure,qwen2.5:0.5b,brulure,200,1,326.6
+147,darija,البخار حرق ليه المعصم,brulure,qwen2.5:0.5b,brulure,200,1,321.5
+148,fr,Brûlures sur le dos après un incendie.,brulure,qwen2.5:0.5b,brulure,200,1,319.6
+149,ar,حروق على الظهر بعد حريق,brulure,qwen2.5:0.5b,brulure,200,1,367.8
+150,darija,من بعد الحريق ظهرو كامل تحرق,brulure,qwen2.5:0.5b,brulure,200,1,354.0
+151,fr,Un AVC vient de se produire devant moi.,avc,qwen2.5:0.5b,avc,200,1,305.9
+152,ar,أعتقد أنه أصيب بسكتة دماغية,avc,qwen2.5:0.5b,avc,200,1,337.0
+153,darija,بان ليا داز ليه شي جلطة دماغية,avc,qwen2.5:0.5b,avc,200,1,439.2
+154,fr,Sa bouche se déforme soudain et il parle mal.,avc,qwen2.5:0.5b,avc,200,1,418.4
+155,ar,انحرف فمه فجأة واضطرب نطقه,avc,qwen2.5:0.5b,avc,200,1,429.0
+156,darija,دغيا تعوج ليه فمو وما بقاش كيهضر مزيان,avc,qwen2.5:0.5b,avc,200,1,454.9
+157,fr,Il ne lève plus un bras et son visage est asymétrique.,avc,qwen2.5:0.5b,avc,200,1,415.1
+158,ar,لا يستطيع رفع ذراع وتدلى جانب من وجهه,avc,qwen2.5:0.5b,avc,200,1,408.0
+159,darija,ما قدرش يطلع يدو ونص وجهو طاح,avc,qwen2.5:0.5b,avc,200,1,420.0
+160,fr,Son visage tombe à droite et il a du mal à parler.,avc,qwen2.5:0.5b,avc,200,1,393.8
+161,ar,تدلى وجهه يمينا وصار الكلام صعبا,avc,qwen2.5:0.5b,avc,200,1,334.5
+162,darija,الجهة اليمنى من وجهو طاحت ولسانو تقال,avc,qwen2.5:0.5b,avc,200,1,334.9
+163,fr,Elle a soudain perdu la force d'un côté du corps.,avc,qwen2.5:0.5b,avc,200,1,310.5
+164,ar,فقدت القوة فجأة في نصف جسمها,avc,qwen2.5:0.5b,avc,200,1,311.1
+165,darija,مرة وحدة نص جسمها ما بقاش فيه الجهد,avc,qwen2.5:0.5b,avc,200,1,417.1
+166,fr,Je soupçonne un accident vasculaire cérébral.,avc,qwen2.5:0.5b,avc,200,1,460.6
+167,ar,نشتبه في سكتة دماغية,avc,qwen2.5:0.5b,avc,200,1,323.8
+168,darija,كنظن راه جاتها سكتة دماغية,avc,qwen2.5:0.5b,avc,200,1,324.4
+169,fr,Brusquement il a la bouche tordue et un bras tout faible.,avc,qwen2.5:0.5b,avc,200,1,352.5
+170,ar,فجأة اعوج فمه وضعفت يده,avc,qwen2.5:0.5b,avc,200,1,366.3
+171,darija,فمو تعوج ويدو ضعفات دقة وحدة,avc,qwen2.5:0.5b,avc,200,1,311.6
+172,fr,Ma sœur fait peut-être un AVC.,avc,qwen2.5:0.5b,avc,200,1,293.9
+173,ar,ربما تعرضت أختي لجلطة دماغية,avc,qwen2.5:0.5b,avc,200,1,426.2
+174,darija,ختي يمكن ضرباتها جلطة فالمخ,avc,qwen2.5:0.5b,avc,200,1,418.8
+175,fr,Il parle bizarrement et la moitié de son visage est paralysée.,avc,qwen2.5:0.5b,avc,200,1,395.2
+176,ar,نصف وجهه مشلول وكلامه غير مفهوم,avc,qwen2.5:0.5b,avc,200,1,389.0
+177,darija,نص وجهو تشل والهضرة ما مفهوماش,avc,qwen2.5:0.5b,avc,200,1,351.7
+178,fr,Faiblesse soudaine du bras gauche et parole brouillée.,avc,qwen2.5:0.5b,avc,200,1,344.1
+179,ar,ضعف مفاجئ في الذراع اليسرى وصعوبة في الكلام,avc,qwen2.5:0.5b,avc,200,1,334.3
+180,darija,يدو اليسرى ضعفات فجأة والهضرة تقالت عليه,avc,qwen2.5:0.5b,avc,200,1,321.5

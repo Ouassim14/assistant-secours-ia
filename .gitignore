@@ -224,3 +224,5 @@ __marimo__/
 
 # Mesures locales du lot A
 tests/dernier_essai.csv
+.cache-secours-ca.crt
+node_modules/
