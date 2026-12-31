@@ -109,7 +109,7 @@ Qdrant 1.17.1 utilise une collection dédiée aux exemples, distincte de
 `protocoles`. Les 77 tests pytest passent. Un avertissement de dépréciation
 de LangGraph reste sans effet sur les assertions.
 
-Les [commandes de reproduction](../README.md) sont dans la documentation du lot A.
+Les [commandes de reproduction](../read_me_sprint2_lotA.md) sont dans la documentation du lot A.
 
 ---
 
