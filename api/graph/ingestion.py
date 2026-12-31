@@ -1,4 +1,4 @@
-  """Chargement des fiches dans Qdrant, sans génération ni transformation du texte."""
+"""Chargement des fiches dans Qdrant, sans génération ni transformation du texte."""
 
 import os
 from uuid import NAMESPACE_URL, uuid5
@@ -63,6 +63,11 @@ async def _ingest_protocol(
                 "step_id": step.step_id,
                 "text": step.text,
                 "source": step.source.model_dump(mode="json"),
+                "question": step.question,
+                "transitions": {
+                    response: transition.model_dump(mode="json")
+                    for response, transition in step.transitions.items()
+                },
             },
         }
         for step in protocol.steps

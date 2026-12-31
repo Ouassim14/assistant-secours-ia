@@ -33,6 +33,13 @@ def fiche(status="valide"):
                     organisme="Source de test",
                     reference="Référence fictive, test unitaire",
                 ),
+                question="continuer",
+                transitions={
+                    "continuer": {
+                        "protocol_id": "inconscience",
+                        "step_id": "etape_1",
+                    }
+                },
             )
         ],
     )
@@ -123,7 +130,16 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
             step = await get_protocol_step("inconscience", "etape_1", client=client)
 
         self.assertEqual(step.text, "Texte fictif de test.\nConserver les espaces.")
+        self.assertEqual(step.question, "continuer")
+        self.assertEqual(
+            step.transitions["continuer"].step_id,
+            "etape_1",
+        )
         self.assertEqual(stored_points[0]["payload"]["status"], "valide")
+        self.assertEqual(
+            stored_points[0]["payload"]["transitions"]["continuer"]["protocol_id"],
+            "inconscience",
+        )
         self.assertEqual(
             stored_points[0]["payload"]["validation"]["reviewer"],
             "Secouriste fictif de test",
