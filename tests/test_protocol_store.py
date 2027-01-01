@@ -48,7 +48,9 @@ def fiche(status="valide"):
 class TestProtocolSchemas(unittest.TestCase):
     def test_protocol_drafts_are_valid_cited_and_unapproved(self):
         protocol_directory = Path(__file__).parents[1] / "data" / "protocoles"
-        for protocol_id in ("inconscience", "arret_cardiaque"):
+        for protocol_id in (
+            "inconscience", "arret_cardiaque", "etouffement", "hemorragie", "brulure", "avc",
+        ):
             with self.subTest(protocol_id=protocol_id):
                 path = protocol_directory / f"{protocol_id}.json"
                 document = ProtocolDocument.model_validate_json(
@@ -61,7 +63,8 @@ class TestProtocolSchemas(unittest.TestCase):
                 self.assertTrue(document.steps)
                 for step in document.steps:
                     self.assertTrue(step.source.organisme)
-                    self.assertIn("ERC Guidelines 2025", step.source.reference)
+                    self.assertIn("Guidelines 2025", step.source.reference)
+                    self.assertRegex(step.source.reference, r"\bpp?\.\s*\d+")
                     self.assertTrue(step.source.url.endswith(".pdf"))
 
     def test_rejects_duplicate_step_ids(self):

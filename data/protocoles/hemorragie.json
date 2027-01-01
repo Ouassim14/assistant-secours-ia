@@ -1,0 +1,153 @@
+{
+  "protocol_id": "hemorragie",
+  "population": "adultes",
+  "version": "IFRC-2025-brouillon-2",
+  "status": "a_relire",
+  "validation": null,
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "text": "Appelle ou fais appeler les secours immédiatement pour tout saignement abondant. Protège tes mains si possible. Comprime sans délai la plaie ou, si un objet y est planté, uniquement autour de lui.",
+      "question": "objet_plante",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_2"
+        },
+        "non": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_3"
+        },
+        "incertain": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_2"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 256-257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "text": "Ne retire pas l’objet et n’appuie pas dessus. Maintiens une pression autour de lui pour le stabiliser. Signale tout saignement persistant aux secours et garde la personne au chaud.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "text": "Maintiens une pression ferme et continue sur la plaie. Si le sang traverse la compresse, ajoute une deuxième compresse par-dessus et appuie plus fort.",
+      "question": "saignement_controle",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "text": "Maintiens la compression. Aide la personne à rester dans une position confortable et couvre-la pour la garder au chaud en attendant les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "text": "Continue à comprimer et signale aux secours que le saignement persiste. Pour un bras ou une jambe, demande à l’opérateur de te guider si tu disposes d’un garrot ou d’un pansement hémostatique.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_6",
+      "text": "Reste en sécurité. Surveille la respiration et les réactions de la personne. Si elle ne répond plus, préviens immédiatement les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257. IFRC Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    }
+  ]
+}

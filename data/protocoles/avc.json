@@ -1,0 +1,89 @@
+{
+  "protocol_id": "avc",
+  "population": "adultes",
+  "version": "IFRC-2025-brouillon-2",
+  "status": "a_relire",
+  "validation": null,
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "text": "Appelle immédiatement les secours si tu suspectes un AVC. Un seul signe soudain suffit pour alerter, par exemple un sourire asymétrique, une faiblesse d’un bras ou une parole inhabituelle. Note l’heure de début des signes si tu la connais.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "avc",
+          "step_id": "etape_2"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 367-368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "text": "Décris les signes aux secours, même s’ils ont disparu. Aide la personne à s’installer confortablement et soutiens-la si elle risque de tomber.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "avc",
+          "step_id": "etape_3"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "text": "Rassure-la et continue à lui parler en surveillant sa respiration. Si elle ne répond plus, signale-le immédiatement aux secours, libère les voies aériennes et vérifie sa respiration.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "avc",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "text": "Reste en sécurité. Surveille la respiration et les réactions de la personne. Si elle ne répond plus, préviens immédiatement les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "avc",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 368. IFRC Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    }
+  ]
+}

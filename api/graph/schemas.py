@@ -6,27 +6,36 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
-ProtocolId = Literal["inconscience", "arret_cardiaque"]
+ResponsiveProtocol = Literal["etouffement", "hemorragie", "brulure", "avc"]
+ProtocolId = Literal["inconscience", "arret_cardiaque", ResponsiveProtocol]
 ProtocolStatus = Literal["a_relire", "valide"]
 Population = Literal["adultes"]
 PresenceResponse = Literal["oui", "non", "incertain"]
 BreathingResponse = Literal["oui", "non", "anormale", "incertain"]
-StepQuestion = Literal["continuer", "traumatisme_possible", "respire_t_il"]
-StepResponse = Literal["continuer", "oui", "non", "anormale", "incertain"]
+StepQuestion = Literal[
+    "continuer", "traumatisme_possible", "respire_t_il", "toux_efficace",
+    "etat_obstruction", "objet_plante", "saignement_controle", "cause_brulure",
+    "grossesse_ou_abdomen_inaccessible", "repond_encore",
+]
+StepResponse = Literal[
+    "thermique", "chimique", "electrique",
+    "continuer", "oui", "non", "anormale", "incertain", "liberee", "persiste", "inconscient",
+]
 Situation = Literal[
-    "inconscience",
-    "arret_cardiaque",
+    ProtocolId,
     "ambigu",
     "hors_perimetre",
 ]
-Question = Literal[
-    "repond_il",
-    "respire_t_il",
-    "continuer",
-    "traumatisme_possible",
-]
+Question = Literal["repond_il", StepQuestion]
 
 _RESPONSES_BY_QUESTION = {
+    "toux_efficace": {"oui", "non", "incertain"},
+    "etat_obstruction": {"liberee", "persiste", "inconscient", "incertain"},
+    "objet_plante": {"oui", "non", "incertain"},
+    "saignement_controle": {"oui", "non", "incertain"},
+    "cause_brulure": {"thermique", "chimique", "electrique", "incertain"},
+    "grossesse_ou_abdomen_inaccessible": {"oui", "non", "incertain"},
+    "repond_encore": {"oui", "non", "incertain"},
     "continuer": {"continuer"},
     "traumatisme_possible": {"oui", "non", "incertain"},
     "respire_t_il": {"oui", "non", "anormale", "incertain"},
@@ -151,6 +160,7 @@ class ProtocolDocument(StrictModel):
 
 
 class DecisionInput(StrictModel):
+    situation: ResponsiveProtocol | None = None
     repond_il: PresenceResponse | None = None
     respire_t_il: BreathingResponse | None = None
     protocol_id: ProtocolId | None = None
@@ -172,7 +182,7 @@ class DecisionInput(StrictModel):
                 raise ValueError(
                     "La progression exige protocol_id, step_id et step_response."
                 )
-            if self.repond_il is not None or self.respire_t_il is not None:
+            if any(v is not None for v in (self.repond_il, self.respire_t_il, self.situation)):
                 raise ValueError(
                     "Une entrée de progression ne peut pas contenir les réponses de triage."
                 )

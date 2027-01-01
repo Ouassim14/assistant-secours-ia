@@ -1,0 +1,173 @@
+{
+  "protocol_id": "brulure",
+  "population": "adultes",
+  "version": "IFRC-2025-brouillon-2",
+  "status": "a_relire",
+  "validation": null,
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "text": "Vérifie que la zone est sûre. En cas de risque électrique, reste à distance jusqu’à la coupure confirmée du courant. En cas de produit chimique, protège-toi de tout contact. Pour une brûlure par la chaleur, commence immédiatement le refroidissement à l’eau courante propre. Appelle les secours si elle est profonde, étendue, proche du visage, de la bouche, de la gorge ou des organes génitaux, ou due aux flammes, à l’électricité ou à un produit chimique.",
+      "question": "cause_brulure",
+      "transitions": {
+        "thermique": {
+          "protocol_id": "brulure",
+          "step_id": "etape_2"
+        },
+        "chimique": {
+          "protocol_id": "brulure",
+          "step_id": "etape_5"
+        },
+        "electrique": {
+          "protocol_id": "brulure",
+          "step_id": "etape_6"
+        },
+        "incertain": {
+          "protocol_id": "brulure",
+          "step_id": "etape_4"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "text": "Refroidis la zone sous l’eau courante pendant au moins 10 minutes, idéalement 20. Évite la glace et l’eau glacée. Retire les bijoux et vêtements proches de la brûlure sans décoller ce qui adhère à la peau.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "brulure",
+          "step_id": "etape_3"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF p. 290.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "text": "Après refroidissement, couvre avec un pansement non adhérent qui conserve l’humidité. Ne perce pas les cloques. Surveille la respiration, la température et les réactions de la personne.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF p. 290.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "text": "Appelle les secours et précise la cause de la brûlure si tu la connais. Suis leurs instructions et surveille la respiration et les réactions de la personne.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF p. 289-290.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "text": "Fais appeler les secours immédiatement. Protège tes mains. Sur la peau, enlève d’abord les poudres sèches avec des gants ou un linge. Pour un produit liquide, rince immédiatement à l’eau courante propre pendant au moins 15 minutes, sauf contre-indication propre au produit. Si l’œil est atteint, rince-le immédiatement et jusqu’à l’arrivée des secours sans contaminer l’autre œil.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_6",
+      "text": "Fais appeler les secours même si la marque est petite. Reste à distance et ne touche ni la personne ni la source tant que la coupure du courant n’est pas confirmée. Une fois la zone sûre, vérifie immédiatement si la personne répond et respire normalement. Suis les consignes des secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_7",
+      "text": "Reste en sécurité. Surveille la respiration et les réactions de la personne. Si elle ne répond plus, préviens immédiatement les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns. IFRC Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "protocol_id": "inconscience",
   "population": "adultes",
-  "version": "ERC-2025-brouillon-1",
+  "version": "ERC-2025-brouillon-2",
   "status": "a_relire",
   "validation": null,
   "steps": [
@@ -47,7 +47,7 @@
     },
     {
       "step_id": "etape_3",
-      "text": "En cas de traumatisme possible, ne place pas la personne en position latérale et évite de la déplacer, sauf si l'endroit présente un danger. Reste auprès d'elle et suis les consignes des secours.",
+      "text": "En cas de traumatisme possible, évite de déplacer la personne et de tourner son cou. Ne la mets pas systématiquement sur le côté. Garder les voies aériennes ouvertes est prioritaire. Si elles sont menacées, suis immédiatement les consignes de l’opérateur.",
       "question": "continuer",
       "transitions": {
         "continuer": {
@@ -57,13 +57,13 @@
       },
       "source": {
         "organisme": "European Resuscitation Council",
-        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Airway, pp. 54-55 (PDF pp. 55-56).",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Airway, pp. 54-55 (PDF pp. 55-56). Resuscitation Council UK, First aid 2025, cervical spinal motion restriction.",
         "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
       }
     },
     {
       "step_id": "etape_4",
-      "text": "Surveille continuellement sa respiration et son niveau de réponse. Si sa respiration devient absente ou anormale, préviens immédiatement l'opérateur et passe au parcours « arrêt cardiaque » ; ne la laisse pas en position latérale.",
+      "text": "Surveille continuellement sa respiration et son niveau de réponse. Si sa respiration devient absente, anormale ou si tu doutes qu’elle soit normale, préviens immédiatement l'opérateur et passe au parcours « arrêt cardiaque » ; ne la laisse pas en position latérale.",
       "question": "respire_t_il",
       "transitions": {
         "oui": {
@@ -79,12 +79,41 @@
           "step_id": "etape_1"
         },
         "incertain": {
-          "situation": "ambigu"
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
         }
       },
       "source": {
         "organisme": "European Resuscitation Council",
-        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Breathing, pp. 54-55 (PDF pp. 55-56).",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Breathing, pp. 54-55 (PDF pp. 55-56). Resuscitation Council UK, Adult basic life support 2025, Recognition of cardiac arrest.",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "text": "Si la zone est sûre et que la personne ne répond plus, appelle ou préviens immédiatement les secours en haut-parleur. Fais maintenir la compression de toute hémorragie grave. Libère les voies aériennes et vérifie si elle respire normalement. En cas de doute, commence les compressions thoraciques.",
+      "question": "respire_t_il",
+      "transitions": {
+        "oui": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_1"
+        },
+        "non": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        },
+        "anormale": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        },
+        "incertain": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        }
+      },
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Step-by-Step, p. 27 (PDF p. 28) ; First Aid, p. 55 (PDF p. 56). IFRC Guidelines 2025, Severe bleeding, PDF pp. 257-258. Resuscitation Council UK, Adult basic life support 2025.",
         "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
       }
     }

@@ -1,13 +1,13 @@
 {
   "protocol_id": "arret_cardiaque",
   "population": "adultes",
-  "version": "ERC-2025-brouillon-1",
+  "version": "ERC-2025-brouillon-2",
   "status": "a_relire",
   "validation": null,
   "steps": [
     {
       "step_id": "etape_1",
-      "text": "Si la personne ne répond pas et ne respire pas normalement — y compris si elle halète ou produit des respirations bruyantes et irrégulières — considère un possible arrêt cardiaque. Appelle immédiatement le numéro d'urgence local, active le haut-parleur et suis les instructions de l'opérateur.",
+      "text": "Si la personne ne répond pas et que sa respiration est absente, anormale ou incertaine, appelle immédiatement les secours en haut-parleur si ce n’est déjà fait. Des halètements ne sont pas une respiration normale. Commence sans délai les compressions au centre de la poitrine et suis l’opérateur.",
       "question": "continuer",
       "transitions": {
         "continuer": {
@@ -17,7 +17,7 @@
       },
       "source": {
         "organisme": "European Resuscitation Council",
-        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Check / Call, pp. 22-23 (PDF pp. 23-24) ; Step-by-Step, p. 27 (PDF p. 28).",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Check / Call, pp. 22-23 (PDF pp. 23-24) ; Step-by-Step, p. 27 (PDF p. 28). Resuscitation Council UK, Adult basic life support 2025, Recognition of cardiac arrest.",
         "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
       }
     },
