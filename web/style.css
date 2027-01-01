@@ -1,4 +1,4 @@
-/* Mobile d'abord (360 px), contraste élevé, lisible sous stress. */
+/* Mobile d'abord (360 px), contraste élevé, lisible sous stress, gauche-droite et droite-gauche. */
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
@@ -14,11 +14,13 @@ html { font-size: 112.5%; }   /* 18 px de base */
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
   line-height: 1.45;
   color: var(--texte);
   background: var(--fond);
+  overflow-wrap: anywhere;      /* coordonnées, repères ou mots longs : jamais de débordement */
 }
+html[dir="rtl"] body { line-height: 1.6; }
 
 main { padding: 0.75rem 1rem 2rem; max-width: 40rem; margin: 0 auto; }
 
@@ -28,7 +30,7 @@ main { padding: 0.75rem 1rem 2rem; max-width: 40rem; margin: 0 auto; }
   top: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
   padding: 0.5rem;
   background: var(--fond);
@@ -40,6 +42,7 @@ main { padding: 0.75rem 1rem 2rem; max-width: 40rem; margin: 0 auto; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-width: 0;
   min-height: 4.5rem;
   padding: 0.3rem;
   border-radius: 0.6rem;
@@ -49,8 +52,37 @@ main { padding: 0.75rem 1rem 2rem; max-width: 40rem; margin: 0 auto; }
   text-align: center;
 }
 .appel:active { background: var(--rouge-fonce); }
-.appel .numero { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.appel .numero { font-size: 2rem; font-weight: 800; line-height: 1.1; direction: ltr; }
 .appel .nom { font-size: 0.8rem; font-weight: 600; line-height: 1.15; }
+
+/* Langue et son */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem 0;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.langues { display: flex; flex: 1 1 100%; gap: 0.4rem; }
+.langue, .son {
+  min-height: 2.75rem;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texte);
+  background: #fff;
+  border: 2px solid var(--texte);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.langue { flex: 1 1 0; }
+.langue[aria-pressed="true"] { background: var(--texte); color: #fff; }
+.son { flex: 1 1 100%; font-weight: 600; }
+.son[aria-pressed="false"] { border-style: dashed; }
+.son:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .avertissement-test {
   margin: 0 0 0.75rem;
@@ -63,7 +95,7 @@ main { padding: 0.75rem 1rem 2rem; max-width: 40rem; margin: 0 auto; }
 .haut-parleur {
   margin: 0 0 1rem;
   padding: 0.75rem;
-  border-left: 6px solid var(--rouge);
+  border-inline-start: 6px solid var(--rouge);
   background: #fff4f5;
   font-size: 1.15rem;
   font-weight: 700;
@@ -94,12 +126,15 @@ textarea, input[type="text"] {
   font: inherit;
   font-size: 1.35rem;
   font-weight: 800;
+  line-height: 1.25;
   border-radius: 0.6rem;
   cursor: pointer;
 }
 .principal { background: var(--texte); color: #fff; border: 3px solid var(--texte); }
 .secondaire { background: #fff; color: var(--texte); border: 3px solid var(--texte); }
 .bouton:disabled { opacity: 0.45; cursor: not-allowed; }
+.micro[aria-pressed="true"] { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.micro-etat { margin: 0.5rem 0 0; font-weight: 600; }
 
 a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible {
   outline: 4px solid var(--focus);
@@ -113,6 +148,20 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visib
   font-weight: 700;
   line-height: 1.35;
 }
+.consigne.repli {
+  padding: 0.75rem;
+  border: 3px solid var(--rouge);
+  border-radius: 0.5rem;
+  background: #fff4f5;
+}
+.mention {
+  margin: -0.5rem 0 1rem;
+  padding: 0.4rem 0.6rem;
+  border-inline-start: 4px solid var(--gris);
+  font-size: 0.95rem;
+  color: #333;
+}
+.question { margin: 0 0 0.5rem; font-size: 1.35rem; font-weight: 800; }
 .boutons .bouton { margin-top: 0.6rem; }
 .source { margin-top: 1rem; font-size: 0.8rem; color: var(--gris); }
 
@@ -138,5 +187,5 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visib
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .appel, .bouton { transition: background-color 0.1s; }
+  .appel, .bouton, .langue { transition: background-color 0.1s; }
 }
