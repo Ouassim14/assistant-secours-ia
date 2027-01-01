@@ -11,6 +11,8 @@ from typing import Any, Protocol
 import httpx
 from pydantic import BaseModel
 
+from api.graph.schemas import Translation
+
 # Bouton de l'API -> réponse attendue par l'arbre du lot B.
 REPONSES_ARBRE = {
     "oui": "oui",
@@ -48,6 +50,11 @@ def traductions_relues(fiche) -> dict[str, str]:
     """
     textes = {}
     for langue, brute in _en_dict(getattr(fiche, "translations", None) or {}).items():
+        # Les fiches du lot B utilisent « darija » et review.date.
+        if isinstance(brute, Translation):
+            if brute.review.approved and langue in ("ar", "darija"):
+                textes["ary" if langue == "darija" else langue] = brute.text
+            continue
         traduction = _en_dict(brute)
         revue = _en_dict(traduction.get("review") or {})
         texte = traduction.get("text")

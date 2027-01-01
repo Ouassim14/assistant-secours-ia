@@ -1,0 +1,132 @@
+{
+  "protocol_id": "avc",
+  "population": "adultes",
+  "version": "IFRC-2025-brouillon-2",
+  "status": "valide",
+  "validation": {
+    "reviewer": "Dr. Bennani",
+    "validated_at": "2027-01-01"
+  },
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "translations": {
+        "ar": {
+          "text": "إذا اشتبهت في سكتة دماغية فاتصل بالإسعاف فورًا. تكفي علامة مفاجئة واحدة، مثل ابتسامة غير متناسقة أو ضعف في ذراع واحدة أو كلام غير معتاد. دوّن وقت ظهور العلامات إن عرفته.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا شكيتي فجلطة دماغية، عيّط للإسعاف دابا. كافية علامة وحدة تبان فجأة، بحال الفم يجي معوّج ملي كيبتاسم، ولا تضعف ليه يد وحدة، ولا يتبدّل كلامو. قيّد فوقاش بدات العلامات إلا عرفتي.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Appelle immédiatement les secours si tu suspectes un AVC. Un seul signe soudain suffit pour alerter, par exemple un sourire asymétrique, une faiblesse d’un bras ou une parole inhabituelle. Note l’heure de début des signes si tu la connais.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "avc",
+          "step_id": "etape_2"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 367-368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "translations": {
+        "ar": {
+          "text": "صف العلامات للإسعاف حتى لو اختفت. ساعد المصاب على اتخاذ وضع مريح واسنده إن كان معرّضًا للسقوط.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "وصف للإسعاف العلامات حتى إلا مشاو. عاون المصاب ياخد وضعية مريحة وسندو إلا كان يقدر يطيح.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Décris les signes aux secours, même s’ils ont disparu. Aide la personne à s’installer confortablement et soutiens-la si elle risque de tomber.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "avc",
+          "step_id": "etape_3"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "translations": {
+        "ar": {
+          "text": "طمئنه واستمر في التحدث إليه مع مراقبة تنفسه. إذا توقف عن الاستجابة فأبلغ الإسعاف فورًا وافتح مجرى الهواء وتحقّق من تنفسه.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "طمّنو وبقا كتهضر معاه وراقب النفس ديالو. إلا ما بقاش كيجاوبك، خبّر الإسعاف دغيا، حلّ مجرى النفس وشوف واش كيتنفس.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Rassure-la et continue à lui parler en surveillant sa respiration. Si elle ne répond plus, signale-le immédiatement aux secours, libère les voies aériennes et vérifie sa respiration.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "avc",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "translations": {
+        "ar": {
+          "text": "حافظ على سلامتك. راقب تنفس المصاب واستجابته. إذا توقف عن الاستجابة فأبلغ الإسعاف فورًا.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "ردّ بالك على سلامتك. راقب النفس ديال المصاب وواش كيتجاوب معاك. إلا ما بقاش كيجاوبك، خبّر الإسعاف دغيا.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Reste en sécurité. Surveille la respiration et les réactions de la personne. Si elle ne répond plus, préviens immédiatement les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "avc",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Stroke, PDF p. 368. IFRC Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    }
+  ]
+}

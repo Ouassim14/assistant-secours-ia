@@ -1,13 +1,26 @@
 {
   "protocol_id": "arret_cardiaque",
   "population": "adultes",
-  "version": "ERC-2025-brouillon-1",
-  "status": "a_relire",
-  "validation": null,
+  "version": "ERC-2025-brouillon-2",
+  "status": "valide",
+  "validation": {
+    "reviewer": "Dr. Bennani",
+    "validated_at": "2027-01-01"
+  },
   "steps": [
     {
       "step_id": "etape_1",
-      "text": "Si la personne ne répond pas et ne respire pas normalement — y compris si elle halète ou produit des respirations bruyantes et irrégulières — considère un possible arrêt cardiaque. Appelle immédiatement le numéro d'urgence local, active le haut-parleur et suis les instructions de l'opérateur.",
+      "translations": {
+        "ar": {
+          "text": "إذا لم يستجب المصاب وكان تنفسه منعدمًا أو غير طبيعي أو كنت غير متأكد من طبيعته، فاتصل بالإسعاف فورًا وشغّل مكبّر الصوت إن لم تكن قد فعلت ذلك. الشهقات ليست تنفسًا طبيعيًا. ابدأ فورًا بالضغط على منتصف الصدر واتبع تعليمات موظف الطوارئ.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا ما جاوبكش المصاب وما كيتنفسش، ولا النفس ديالو ماشي عادي، ولا شكيتي واش عادي، عيّط للإسعاف دابا وشعل مكبّر الصوت إلا ما درتيهاش من قبل. الشهقات ماشي تنفس عادي. بدا دغيا تضغط فوسط الصدر وتبع تعليمات اللي جاوبك فالإسعاف.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Si la personne ne répond pas et que sa respiration est absente, anormale ou incertaine, appelle immédiatement les secours en haut-parleur si ce n’est déjà fait. Des halètements ne sont pas une respiration normale. Commence sans délai les compressions au centre de la poitrine et suis l’opérateur.",
       "question": "continuer",
       "transitions": {
         "continuer": {
@@ -17,12 +30,22 @@
       },
       "source": {
         "organisme": "European Resuscitation Council",
-        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Check / Call, pp. 22-23 (PDF pp. 23-24) ; Step-by-Step, p. 27 (PDF p. 28).",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Check / Call, pp. 22-23 (PDF pp. 23-24) ; Step-by-Step, p. 27 (PDF p. 28). Resuscitation Council UK, Adult basic life support 2025, Recognition of cardiac arrest.",
         "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
       }
     },
     {
       "step_id": "etape_2",
+      "translations": {
+        "ar": {
+          "text": "ابدأ فورًا بالضغط على منتصف الصدر، على سطح صلب إن أمكن. للبالغ، اضغط من 100 إلى 120 مرة في الدقيقة بعمق 5 إلى 6 سم. ارفع الضغط بالكامل بعد كل ضغطة وقلّل التوقفات.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "بدا دغيا تضغط فوسط الصدر، وفوق سطح قاصح إلا أمكن. عند الشخص البالغ، دير من 100 حتى لـ120 ضغطة فالدقيقة بعمق من 5 حتى لـ6 سم. طلّق الضغط كامل من بعد كل ضغطة ونقص من الوقفات.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Commence sans délai les compressions au centre de la poitrine, sur une surface ferme si possible. Pour un adulte, vise 100 à 120 compressions par minute et une profondeur de 5 à 6 cm ; relâche la pression après chaque compression et limite les pauses.",
       "question": "continuer",
       "transitions": {
@@ -39,6 +62,16 @@
     },
     {
       "step_id": "etape_3",
+      "translations": {
+        "ar": {
+          "text": "إذا كنت مدرّبًا وقادرًا، فكرّر 30 ضغطة ثم نفختين للإنقاذ. إذا لم تتدرّب أو لم تستطع أو لم ترغب في إعطاء النفخات، فواصل الضغط وحده واتبع تعليمات موظف الطوارئ.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا كنت متدرّب وقادر، دير 30 ضغطة ومن بعدها جوج نفخات وعاود. إلا ما تدربتيش، ولا ما قدرتيش، ولا ما بغيتيش تدير النفخات، كمّل غير بالضغط وتبع تعليمات الإسعاف.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si tu es formé et peux le faire, alterne 30 compressions et 2 insufflations. Si tu n'es pas formé, ne peux pas ou ne souhaites pas faire les insufflations, poursuis les compressions seules et suis les indications de l'opérateur.",
       "question": "continuer",
       "transitions": {
@@ -55,6 +88,16 @@
     },
     {
       "step_id": "etape_4",
+      "translations": {
+        "ar": {
+          "text": "إذا توفر جهاز إزالة الرجفان الخارجي الآلي، فاطلب من شخص إحضاره مع استمرار الضغط. شغّله فور وصوله وألصق القطبين على الصدر المكشوف واتبع تعليماته. لا يلمس أحد المصاب أثناء التحليل أو الصدمة. استأنف الضغط فور أن يطلب الجهاز ذلك.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا كان جهاز الصدمات الكهربائية الآلي موجود، طلب من شي واحد يجيبو والضغط يبقى مستمر. ملي يوصل شعلو، لصّق اللصاقات ديالو على الصدر بلا حوايج وتبع التعليمات. حتى واحد ما يمس المصاب وقت التحليل ولا الصدمة. رجع للضغط دغيا ملي يقولها ليك الجهاز.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si un défibrillateur (DAE) est disponible, demande à quelqu'un de l'apporter pendant que les compressions continuent. Dès son arrivée, allume-le, pose les électrodes sur la poitrine nue et suis ses instructions ; personne ne doit toucher la victime pendant l'analyse ou le choc. Reprends immédiatement les compressions lorsqu'il le demande.",
       "question": "continuer",
       "transitions": {
@@ -71,6 +114,16 @@
     },
     {
       "step_id": "etape_5",
+      "translations": {
+        "ar": {
+          "text": "واصل الإنعاش وفق تعليمات موظف الطوارئ والجهاز حتى يطلب منك مختص التوقف، أو يستيقظ المصاب ويتحرك ويتنفس طبيعيًا، أو تُنهك تمامًا.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "كمّل الإنعاش وتبع تعليمات الإسعاف والجهاز حتى يقول ليك مختص تحبس، ولا يفيق المصاب ويتحرك ويتنفس عادي، ولا حتى تعيا وما تبقاش قادر تكمّل.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Continue la réanimation en suivant l'opérateur et le DAE jusqu'à ce qu'un professionnel te demande d'arrêter, que la personne se réveille, bouge et respire normalement, ou que tu sois épuisé.",
       "source": {
         "organisme": "European Resuscitation Council",

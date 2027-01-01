@@ -48,15 +48,21 @@ async def _get_protocol_step(
     if payload.get("status") != "valide" or payload.get("validation") is None:
         raise ProtocolNotValidated(f"Fiche non validée : {protocol_id}")
     ProtocolApproval.model_validate(payload["validation"])
-    return ProtocolStep.model_validate(
+    step = ProtocolStep.model_validate(
         {
             "step_id": payload["step_id"],
             "text": payload["text"],
+            "translations": payload.get("translations", {}),
             "source": payload["source"],
             "question": payload.get("question"),
             "transitions": payload.get("transitions", {}),
         }
     )
+    # La collection privée conserve aussi les brouillons. Ne jamais les exposer au parcours.
+    return step.model_copy(update={"translations": {
+        language: translation for language, translation in step.translations.items()
+        if translation.review.approved
+    }})
 
 
 async def get_protocol_step(

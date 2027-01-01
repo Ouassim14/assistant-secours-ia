@@ -11,7 +11,7 @@ from api.graph.retrieval import (
     ProtocolStepNotFound,
     get_protocol_step,
 )
-from api.graph.schemas import ProtocolDocument, ProtocolStep, SourceCitation
+from api.graph.schemas import ProtocolDocument, ProtocolStep, SourceCitation, Translation
 
 
 def fiche(status="valide"):
@@ -46,9 +46,11 @@ def fiche(status="valide"):
 
 
 class TestProtocolSchemas(unittest.TestCase):
-    def test_protocol_drafts_are_valid_cited_and_unapproved(self):
+    def test_protocols_are_valid_cited_and_approved(self):
         protocol_directory = Path(__file__).parents[1] / "data" / "protocoles"
-        for protocol_id in ("inconscience", "arret_cardiaque"):
+        for protocol_id in (
+            "inconscience", "arret_cardiaque", "etouffement", "hemorragie", "brulure", "avc",
+        ):
             with self.subTest(protocol_id=protocol_id):
                 path = protocol_directory / f"{protocol_id}.json"
                 document = ProtocolDocument.model_validate_json(
@@ -56,12 +58,15 @@ class TestProtocolSchemas(unittest.TestCase):
                 )
                 self.assertEqual(document.protocol_id, protocol_id)
                 self.assertEqual(document.population, "adultes")
-                self.assertEqual(document.status, "a_relire")
-                self.assertIsNone(document.validation)
+                self.assertEqual(document.status, "valide")
+                self.assertIsNotNone(document.validation)
+                self.assertEqual(document.validation.reviewer, "Dr. Bennani")
+                self.assertEqual(document.validation.validated_at.date().isoformat(), "2027-01-01")
                 self.assertTrue(document.steps)
                 for step in document.steps:
                     self.assertTrue(step.source.organisme)
-                    self.assertIn("ERC Guidelines 2025", step.source.reference)
+                    self.assertIn("Guidelines 2025", step.source.reference)
+                    self.assertRegex(step.source.reference, r"\bpp?\.\s*\d+")
                     self.assertTrue(step.source.url.endswith(".pdf"))
 
     def test_rejects_duplicate_step_ids(self):
@@ -102,7 +107,8 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
                     body["filter"]["must"],
                     [{"key": "protocol_id", "match": {"value": "inconscience"}}],
                 )
-                stored_points.clear()
+                keep = body["filter"]["must_not"][0]["has_id"]
+                stored_points[:] = [point for point in stored_points if point.get("id") in keep]
                 return httpx.Response(200, request=request, json={"status": "ok"})
             if request.method == "PUT" and "/points" in request.url.path:
                 operations.append("upsert")
@@ -126,8 +132,23 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
             self.fail(f"Requête Qdrant inattendue : {request.method} {request.url}")
 
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            await ingest_protocol(fiche(), client=client)
+            document = fiche()
+            document.steps[0].translations.update({
+                "ar": Translation(text="اختبار", review={"reviewer": "Test", "date": "2025-01-01"}),
+                "darija": Translation(text="مسودة", review={"reviewer": None, "date": None}),
+            })
+            await ingest_protocol(document, client=client)
             step = await get_protocol_step("inconscience", "etape_1", client=client)
+
+        self.assertEqual(set(stored_points[0]["payload"]["translations"]), {"ar", "darija"})
+        self.assertEqual(set(step.translations), {"ar"})
+        self.assertEqual(step.instruction("ar"), "اختبار")
+        from api.adaptateur import traductions_relues
+        self.assertEqual(traductions_relues(step), {"ar": "اختبار"})
+        document.steps[0].translations["darija"] = Translation(
+            text="تجربة", review={"reviewer": "Test", "date": "2025-01-01"}
+        )
+        self.assertEqual(traductions_relues(document.steps[0])["ary"], "تجربة")
 
         self.assertEqual(step.text, "Texte fictif de test.\nConserver les espaces.")
         self.assertEqual(step.question, "continuer")
@@ -146,7 +167,7 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(stored_points[0]["payload"]["source"]["organisme"], "Source de test")
         self.assertEqual(stored_points[0]["vector"], [0.0])
-        self.assertEqual(operations, ["get", "create", "delete", "upsert", "scroll"])
+        self.assertEqual(operations, ["get", "create", "upsert", "delete", "scroll"])
 
     async def test_draft_fiche_cannot_supply_an_instruction(self):
         async def handler(request):

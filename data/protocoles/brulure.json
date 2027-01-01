@@ -1,0 +1,246 @@
+{
+  "protocol_id": "brulure",
+  "population": "adultes",
+  "version": "IFRC-2025-brouillon-2",
+  "status": "valide",
+  "validation": {
+    "reviewer": "Dr. Bennani",
+    "validated_at": "2027-01-01"
+  },
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "translations": {
+        "ar": {
+          "text": "تأكد من سلامة المكان. إذا كان هناك خطر كهربائي فابتعد حتى تتأكد من فصل التيار. تجنّب ملامسة أي مادة كيميائية. في الحرق الحراري ابدأ فورًا بالتبريد بماء جارٍ نظيف. اتصل بالإسعاف إذا كان الحرق عميقًا أو واسعًا أو قرب الوجه أو الفم أو الحلق أو الأعضاء التناسلية، أو ناتجًا عن لهب أو كهرباء أو مادة كيميائية.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "تأكد باللي البلاصة آمنة. إلا كان خطر الضو، بقا بعيد حتى تتأكد باللي تقطع التيار. حمي راسك من ملامسة المواد الكيماوية. إلا كان الحريق بالسخونية، بدا دغيا تبردو بما نقي جاري. عيّط للإسعاف إلا كان الحريق غارق ولا كبير، ولا قريب للوجه ولا الفم ولا الحلق ولا الأعضاء التناسلية، ولا كان سبابو العافية ولا الضو ولا مادة كيماوية.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Vérifie que la zone est sûre. En cas de risque électrique, reste à distance jusqu’à la coupure confirmée du courant. En cas de produit chimique, protège-toi de tout contact. Pour une brûlure par la chaleur, commence immédiatement le refroidissement à l’eau courante propre. Appelle les secours si elle est profonde, étendue, proche du visage, de la bouche, de la gorge ou des organes génitaux, ou due aux flammes, à l’électricité ou à un produit chimique.",
+      "question": "cause_brulure",
+      "transitions": {
+        "thermique": {
+          "protocol_id": "brulure",
+          "step_id": "etape_2"
+        },
+        "chimique": {
+          "protocol_id": "brulure",
+          "step_id": "etape_5"
+        },
+        "electrique": {
+          "protocol_id": "brulure",
+          "step_id": "etape_6"
+        },
+        "incertain": {
+          "protocol_id": "brulure",
+          "step_id": "etape_4"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "translations": {
+        "ar": {
+          "text": "برّد المنطقة بماء جارٍ لمدة 10 دقائق على الأقل، والأفضل 20 دقيقة. تجنّب الثلج والماء المثلّج. انزع الحلي والملابس القريبة من الحرق دون نزع ما التصق بالجلد.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "برّد البلاصة بالما الجاري على الأقل 10 دقايق، والأحسن 20 دقيقة. ما تستعمل لا التلج لا الما المثلّج. حيّد الحلي والحوايج اللي قراب للحريق وخلي داكشي اللي لاصق فالجلد.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Refroidis la zone sous l’eau courante pendant au moins 10 minutes, idéalement 20. Évite la glace et l’eau glacée. Retire les bijoux et vêtements proches de la brûlure sans décoller ce qui adhère à la peau.",
+      "question": "continuer",
+      "transitions": {
+        "continuer": {
+          "protocol_id": "brulure",
+          "step_id": "etape_3"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF p. 290.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "translations": {
+        "ar": {
+          "text": "بعد التبريد غطّ الحرق بضماد غير لاصق يحافظ على الرطوبة. لا تفقأ الفقاعات. راقب تنفس المصاب وحرارته واستجابته.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "من بعد ما تبرد الحريق، غطّيه بضمادة ما كتلصقش وكتحافظ على الرطوبة. ما تفقّعش النفاخات. راقب النفس والسخونية ديال المصاب وواش كيتجاوب معاك.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Après refroidissement, couvre avec un pansement non adhérent qui conserve l’humidité. Ne perce pas les cloques. Surveille la respiration, la température et les réactions de la personne.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF p. 290.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "translations": {
+        "ar": {
+          "text": "اتصل بالإسعاف واذكر سبب الحرق إن عرفته. اتبع تعليماتهم وراقب تنفس المصاب واستجابته.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "عيّط للإسعاف وقل ليهم سبب الحريق إلا عرفتيه. تبع تعليماتهم وراقب النفس ديال المصاب وواش كيتجاوب معاك.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Appelle les secours et précise la cause de la brûlure si tu la connais. Suis leurs instructions et surveille la respiration et les réactions de la personne.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF p. 289-290.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "translations": {
+        "ar": {
+          "text": "اطلب من شخص الاتصال بالإسعاف فورًا. احمِ يديك. أزل أولًا أي مسحوق جاف عن الجلد بقفازات أو بقطعة قماش. إذا كانت المادة سائلة فاغسل فورًا بماء جارٍ نظيف لمدة 15 دقيقة على الأقل، إلا إذا كانت تعليمات المادة تمنع ذلك. إذا أصابت العين فاغسلها فورًا حتى وصول الإسعاف دون تلويث العين الأخرى.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "خلّي شي واحد يعيّط للإسعاف دابا. حمي يديك. إلا كان غبار كيماوي ناشف فوق الجلد حيّدو الأول بكفوف ولا بثوب. إلا كانت المادة سائلة غسل دغيا بما نقي جاري على الأقل 15 دقيقة، إلا إذا كانت تعليمات المادة كاتمنع هادشي. إلا جات فالعين غسلها دغيا حتى يجي الإسعاف، وردّ بالك توصل المادة للعين الأخرى.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Fais appeler les secours immédiatement. Protège tes mains. Sur la peau, enlève d’abord les poudres sèches avec des gants ou un linge. Pour un produit liquide, rince immédiatement à l’eau courante propre pendant au moins 15 minutes, sauf contre-indication propre au produit. Si l’œil est atteint, rince-le immédiatement et jusqu’à l’arrivée des secours sans contaminer l’autre œil.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_6",
+      "translations": {
+        "ar": {
+          "text": "اطلب من شخص الاتصال بالإسعاف ولو كان الأثر صغيرًا. ابق بعيدًا ولا تلمس المصاب أو مصدر الكهرباء حتى تتأكد من فصل التيار. عندما يصبح المكان آمنًا تحقّق فورًا من استجابة المصاب وتنفسه الطبيعي واتبع تعليمات الإسعاف.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "خلّي شي واحد يعيّط للإسعاف حتى إلا كان الأثر صغير. بقا بعيد وما تقيس لا المصاب لا مصدر الضو حتى تتأكد باللي تقطع التيار. ملي تولّي البلاصة آمنة، شوف دغيا واش المصاب كيجاوبك وكيتنفس عادي وتبع تعليمات الإسعاف.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Fais appeler les secours même si la marque est petite. Reste à distance et ne touche ni la personne ni la source tant que la coupure du courant n’est pas confirmée. Une fois la zone sûre, vérifie immédiatement si la personne répond et respire normalement. Suis les consignes des secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_7",
+      "translations": {
+        "ar": {
+          "text": "حافظ على سلامتك. راقب تنفس المصاب واستجابته. إذا توقف عن الاستجابة فأبلغ الإسعاف فورًا.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "ردّ بالك على سلامتك. راقب النفس ديال المصاب وواش كيتجاوب معاك. إلا ما بقاش كيجاوبك، خبّر الإسعاف دغيا.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Reste en sécurité. Surveille la respiration et les réactions de la personne. Si elle ne répond plus, préviens immédiatement les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "brulure",
+          "step_id": "etape_7"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Burns, PDF pp. 289-291. American Red Cross, Burns, Chemical Burns et Electrical Burns. IFRC Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    }
+  ]
+}

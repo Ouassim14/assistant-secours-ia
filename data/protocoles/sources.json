@@ -23,6 +23,54 @@
       "url": "https://www.ifrc.org/national-societies-directory/moroccan-red-crescent",
       "usage_prevu": "Identifier la Société nationale et obtenir ses références locales ; ce répertoire n'est pas une consigne médicale.",
       "verification": "Référence trouvée dans le répertoire IFRC ; l'accès direct était indisponible lors de la recherche."
+    },
+    {
+      "id": "ifrc-2025",
+      "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+      "titre": "International First Aid, Resuscitation and Education Guidelines 2025",
+      "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+    },
+    {
+      "id": "maroc-gestes",
+      "organisme": "Ministère de la Santé du Maroc",
+      "titre": "Le secourisme et les gestes élémentaires de survie, II.3.4, pp. 58-59",
+      "url": "https://www.sante.gov.ma/Publications/Guides-Manuels/Documents/GES-%20site%20MS.pdf"
+    },
+    {
+      "id": "maroc-cop22",
+      "organisme": "Ministère de la Santé du Maroc",
+      "titre": "Couverture sanitaire COP22, Marrakech, 2016, p. 29. Couverture actuelle à vérifier par région.",
+      "url": "https://www.sante.gov.ma/Documents/2016/11/Couverture%20Sanitaire%20COP22_16%2C5x23%2C5.pdf"
+    },
+    {
+      "id": "arc-brulures",
+      "organisme": "American Red Cross",
+      "titre": "Burns, Chemical Burns and Electrical Burns",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/burns"
+    },
+    {
+      "id": "arc-etouffement",
+      "organisme": "American Red Cross",
+      "titre": "Adult & Child Choking",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking"
+    },
+    {
+      "id": "rcuk-bls",
+      "organisme": "Resuscitation Council UK",
+      "titre": "Adult basic life support 2025",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+    },
+    {
+      "id": "rcuk-fa",
+      "organisme": "Resuscitation Council UK",
+      "titre": "First aid 2025, cervical spinal motion restriction",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines"
     }
-  ]
+  ],
+  "urgences_medicales": {
+    "statut": "a_confirmer_localement",
+    "source_id": "maroc-cop22",
+    "samu": "141",
+    "pompiers": "150"
+  }
 }

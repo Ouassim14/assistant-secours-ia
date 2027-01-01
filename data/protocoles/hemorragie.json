@@ -1,0 +1,216 @@
+{
+  "protocol_id": "hemorragie",
+  "population": "adultes",
+  "version": "IFRC-2025-brouillon-2",
+  "status": "valide",
+  "validation": {
+    "reviewer": "Dr. Bennani",
+    "validated_at": "2027-01-01"
+  },
+  "steps": [
+    {
+      "step_id": "etape_1",
+      "translations": {
+        "ar": {
+          "text": "عند أي نزيف غزير اتصل بالإسعاف فورًا أو اطلب من شخص الاتصال. احمِ يديك إن أمكن. اضغط فورًا على الجرح، وإذا كان فيه جسم مغروس فاضغط حوله فقط.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا كان الدم كيخرج بزاف، عيّط للإسعاف دغيا ولا خلّي شي واحد يعيّط. حمي يديك إلا قدرتي. ضغط دغيا على الجرح، وإلا كانت فيه شي حاجة مغروسة ضغط غير حداها.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Appelle ou fais appeler les secours immédiatement pour tout saignement abondant. Protège tes mains si possible. Comprime sans délai la plaie ou, si un objet y est planté, uniquement autour de lui.",
+      "question": "objet_plante",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_2"
+        },
+        "non": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_3"
+        },
+        "incertain": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_2"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 256-257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_2",
+      "translations": {
+        "ar": {
+          "text": "لا تنزع الجسم ولا تضغط عليه. واصل الضغط حوله لتثبيته. أبلغ الإسعاف إذا استمر النزيف وحافظ على دفء المصاب.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "ما تحيّدش الحاجة المغروسة وما تضغطش عليها. بقا ضاغط حداها باش ما تتحرّكش. خبّر الإسعاف إلا بقا الدم كيخرج وخلّي المصاب دافي.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Ne retire pas l’objet et n’appuie pas dessus. Maintiens une pression autour de lui pour le stabiliser. Signale tout saignement persistant aux secours et garde la personne au chaud.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_3",
+      "translations": {
+        "ar": {
+          "text": "واصل الضغط بقوة وثبات على الجرح. إذا نفذ الدم عبر قطعة الشاش فضع قطعة ثانية فوقها واضغط بقوة أكبر.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "بقا ضاغط مزيان على الجرح بلا ما تحبس. إلا داز الدم من الشاش زيد قطعة ثانية فوق الأولى وضغط كثر.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Maintiens une pression ferme et continue sur la plaie. Si le sang traverse la compresse, ajoute une deuxième compresse par-dessus et appuie plus fort.",
+      "question": "saignement_controle",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_4"
+        },
+        "non": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_4",
+      "translations": {
+        "ar": {
+          "text": "واصل الضغط. ساعد المصاب على البقاء في وضع مريح وغطّه ليبقى دافئًا حتى وصول الإسعاف.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "بقا ضاغط. عاون المصاب يبقى فوضعيّة مريحة وغطّيه باش يبقى دافي حتى يجي الإسعاف.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Maintiens la compression. Aide la personne à rester dans une position confortable et couvre-la pour la garder au chaud en attendant les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "translations": {
+        "ar": {
+          "text": "واصل الضغط وأبلغ الإسعاف أن النزيف مستمر. إذا كان النزيف في ذراع أو ساق ولديك عاصبة أو ضماد لإيقاف النزيف، فاطلب من موظف الطوارئ إرشادك.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "بقا ضاغط وقل للإسعاف باللي الدم ما زال كيخرج. إلا كان النزيف فالدراع ولا فالرجل وعندك عاصبة ولا ضمادة كتوقف الدم، طلب من اللي جاوبك فالإسعاف يوجّهك.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Continue à comprimer et signale aux secours que le saignement persiste. Pour un bras ou une jambe, demande à l’opérateur de te guider si tu disposes d’un garrot ou d’un pansement hémostatique.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    },
+    {
+      "step_id": "etape_6",
+      "translations": {
+        "ar": {
+          "text": "حافظ على سلامتك. راقب تنفس المصاب واستجابته. إذا توقف عن الاستجابة فأبلغ الإسعاف فورًا.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "ردّ بالك على سلامتك. راقب النفس ديال المصاب وواش كيتجاوب معاك. إلا ما بقاش كيجاوبك، خبّر الإسعاف دغيا.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Reste en sécurité. Surveille la respiration et les réactions de la personne. Si elle ne répond plus, préviens immédiatement les secours.",
+      "question": "repond_encore",
+      "transitions": {
+        "oui": {
+          "protocol_id": "hemorragie",
+          "step_id": "etape_6"
+        },
+        "non": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        },
+        "incertain": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_5"
+        }
+      },
+      "source": {
+        "organisme": "Fédération internationale des Sociétés de la Croix-Rouge et du Croissant-Rouge (IFRC)",
+        "reference": "IFRC International First Aid, Resuscitation and Education Guidelines 2025, Severe bleeding, PDF p. 257. IFRC Guidelines 2025, Stroke, PDF p. 368.",
+        "url": "https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid%2C%20Resuscitation%20and%20Education%20Guidelines%202025.pdf"
+      }
+    }
+  ]
+}

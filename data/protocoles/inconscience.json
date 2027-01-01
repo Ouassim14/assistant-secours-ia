@@ -1,12 +1,25 @@
 {
   "protocol_id": "inconscience",
   "population": "adultes",
-  "version": "ERC-2025-brouillon-1",
-  "status": "a_relire",
-  "validation": null,
+  "version": "ERC-2025-brouillon-2",
+  "status": "valide",
+  "validation": {
+    "reviewer": "Dr. Bennani",
+    "validated_at": "2027-01-01"
+  },
   "steps": [
     {
       "step_id": "etape_1",
+      "translations": {
+        "ar": {
+          "text": "المصاب لا يستجيب لكنه يبدو أنه يتنفس طبيعيًا. اتصل بالإسعاف المحلي وشغّل مكبّر صوت هاتفك واتبع تعليمات موظف الطوارئ.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "المصاب ما كيجاوبكش ولكن باين كيتنفس عادي. عيّط للإسعاف ديال منطقتك وشعل مكبّر الصوت فالتليفون وتبع تعليمات اللي جاوبك.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "La personne ne répond pas, mais semble respirer normalement. Appelle les secours locaux, active le haut-parleur de ton téléphone et suis les instructions de l'opérateur.",
       "question": "traumatisme_possible",
       "transitions": {
@@ -31,6 +44,16 @@
     },
     {
       "step_id": "etape_2",
+      "translations": {
+        "ar": {
+          "text": "إذا كان انخفاض الوعي بسبب مرض ولم تظهر إصابة ولم يحتج المصاب إلى الإنعاش، فضعه على جانبه مع ثني ساقيه وذراعيه وتوجيه رأسه بما يسهّل التنفس.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا كان نقص الوعي بسبب مرض وما باينة حتى إصابة والمصاب ما محتاجش للإنعاش، حطّو على جنبو وثني ليه رجليه ودراعيه وخلي راسو فوضعيّة تسهّل عليه النفس.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si la baisse de conscience est liée à une maladie, qu'aucun traumatisme n'est apparent et que la personne n'a pas besoin de réanimation, place-la sur le côté, jambes et bras fléchis, la tête orientée pour faciliter sa respiration.",
       "question": "continuer",
       "transitions": {
@@ -47,7 +70,17 @@
     },
     {
       "step_id": "etape_3",
-      "text": "En cas de traumatisme possible, ne place pas la personne en position latérale et évite de la déplacer, sauf si l'endroit présente un danger. Reste auprès d'elle et suis les consignes des secours.",
+      "translations": {
+        "ar": {
+          "text": "إذا احتملت وجود إصابة فتجنّب تحريك المصاب أو تدوير رقبته. لا تضعه تلقائيًا على جانبه. الأولوية لإبقاء مجرى الهواء مفتوحًا. إذا كان مهددًا بالانسداد فاتبع فورًا تعليمات موظف الطوارئ.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا شكّيتي فشي إصابة، حاول ما تحرّكش المصاب وما تدوّرش ليه عنقو. ما تحطّوش على جنبو بشكل تلقائي. الأهم هو يبقى مجرى النفس محلول. إلا كان يقدر يتسدّ، تبع تعليمات الإسعاف دغيا.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "En cas de traumatisme possible, évite de déplacer la personne et de tourner son cou. Ne la mets pas systématiquement sur le côté. Garder les voies aériennes ouvertes est prioritaire. Si elles sont menacées, suis immédiatement les consignes de l’opérateur.",
       "question": "continuer",
       "transitions": {
         "continuer": {
@@ -57,13 +90,23 @@
       },
       "source": {
         "organisme": "European Resuscitation Council",
-        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Airway, pp. 54-55 (PDF pp. 55-56).",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Airway, pp. 54-55 (PDF pp. 55-56). Resuscitation Council UK, First aid 2025, cervical spinal motion restriction.",
         "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
       }
     },
     {
       "step_id": "etape_4",
-      "text": "Surveille continuellement sa respiration et son niveau de réponse. Si sa respiration devient absente ou anormale, préviens immédiatement l'opérateur et passe au parcours « arrêt cardiaque » ; ne la laisse pas en position latérale.",
+      "translations": {
+        "ar": {
+          "text": "راقب باستمرار تنفسه ومدى استجابته. إذا توقف التنفس أو أصبح غير طبيعي أو شككت في كونه طبيعيًا، فأبلغ موظف الطوارئ فورًا وانتقل إلى مسار توقّف القلب. لا تتركه على جانبه.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "بقا تراقب النفس ديالو وواش كيتجاوب معاك. إلا وقف النفس ولا ولّى ماشي عادي ولا شكيتي واش عادي، خبّر الإسعاف دغيا ودوز لمسار توقّف القلب. ما تخليهش على جنبو.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Surveille continuellement sa respiration et son niveau de réponse. Si sa respiration devient absente, anormale ou si tu doutes qu’elle soit normale, préviens immédiatement l'opérateur et passe au parcours « arrêt cardiaque » ; ne la laisse pas en position latérale.",
       "question": "respire_t_il",
       "transitions": {
         "oui": {
@@ -79,12 +122,51 @@
           "step_id": "etape_1"
         },
         "incertain": {
-          "situation": "ambigu"
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
         }
       },
       "source": {
         "organisme": "European Resuscitation Council",
-        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Breathing, pp. 54-55 (PDF pp. 55-56).",
+        "reference": "ERC Guidelines 2025, livret grand public, First Aid — Recovery position et Breathing, pp. 54-55 (PDF pp. 55-56). Resuscitation Council UK, Adult basic life support 2025, Recognition of cardiac arrest.",
+        "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
+      }
+    },
+    {
+      "step_id": "etape_5",
+      "translations": {
+        "ar": {
+          "text": "إذا كان المكان آمنًا ولم يعد المصاب يستجيب، فاتصل بالإسعاف أو أبلغهم فورًا عبر مكبّر الصوت. اطلب مواصلة الضغط على أي موضع نزيف شديد. افتح مجرى الهواء وتحقّق من أن التنفس طبيعي. عند الشك ابدأ الضغط على الصدر.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا كانت البلاصة آمنة والمصاب ما بقاش كيجاوبك، عيّط للإسعاف ولا خبّرهم دغيا بمكبّر الصوت. خلّي شي واحد يبقى ضاغط على أي بلاصة كيخرج منها الدم بزاف. حلّ مجرى النفس وشوف واش كيتنفس عادي. إلا شكيتي بدا تضغط على الصدر.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
+      "text": "Si la zone est sûre et que la personne ne répond plus, appelle ou préviens immédiatement les secours en haut-parleur. Fais maintenir la compression de toute hémorragie grave. Libère les voies aériennes et vérifie si elle respire normalement. En cas de doute, commence les compressions thoraciques.",
+      "question": "respire_t_il",
+      "transitions": {
+        "oui": {
+          "protocol_id": "inconscience",
+          "step_id": "etape_1"
+        },
+        "non": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        },
+        "anormale": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        },
+        "incertain": {
+          "protocol_id": "arret_cardiaque",
+          "step_id": "etape_1"
+        }
+      },
+      "source": {
+        "organisme": "European Resuscitation Council",
+        "reference": "ERC Guidelines 2025, livret grand public, Adult Basic Life Support — Step-by-Step, p. 27 (PDF p. 28) ; First Aid, p. 55 (PDF p. 56). IFRC Guidelines 2025, Severe bleeding, PDF pp. 257-258. Resuscitation Council UK, Adult basic life support 2025.",
         "url": "https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf"
       }
     }
