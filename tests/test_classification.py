@@ -10,9 +10,12 @@ import httpx
 from api.classification import OLLAMA_MODEL, OLLAMA_URL, Classement, Message
 from api.exemples import EXEMPLES
 from api.main import app, demarrage
+from api.recherche import CORPUS
+from tests.evaluation import lire_cas
 
 
-SITUATIONS = ("inconscience", "arret_cardiaque", "ambigu", "hors_perimetre")
+SITUATIONS = ("inconscience", "arret_cardiaque", "etouffement", "hemorragie",
+              "brulure", "avc", "ambigu", "hors_perimetre")
 
 
 def reponse_ollama(contenu: str, **champs) -> httpx.Response:
@@ -34,20 +37,24 @@ class TestClassement(unittest.IsolatedAsyncioTestCase):
             httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
         )
         self.ollama = self.enterContext(patch.object(httpx.AsyncClient, "post"))
+        self.recherche = self.enterContext(patch("api.classification.rechercher", return_value=CORPUS[:3]))
+        self.indexation = self.enterContext(patch("api.main.indexer"))
 
     async def classer(self):
-        return await self.client.request("POST", "/classer", json={"texte": "Au secours !"})
+        return await self.client.request("POST", "/classer", json={"texte": "Message du témoin"})
 
     async def test_demarrage_attend_un_classement_valide(self):
         self.ollama.return_value = reponse_ollama('{"situation":"hors_perimetre"}')
         async with demarrage(app):
             self.ollama.assert_awaited_once()
+            self.indexation.assert_awaited_once()
             self.assertTrue(self.ollama.await_args.kwargs["json"]["messages"])
 
-    async def test_quatre_sorties_et_requete_structuree(self):
+    async def test_huit_sorties_et_requete_structuree(self):
         for situation in SITUATIONS:
             with self.subTest(situation=situation):
                 attendu = {"situation": situation}
+                self.recherche.return_value = [dict(texte="Exemple", situation=situation)]
                 self.ollama.return_value = reponse_ollama(json.dumps(attendu))
                 resultat = await self.classer()
                 self.assertEqual(resultat.status_code, 200)
@@ -57,17 +64,19 @@ class TestClassement(unittest.IsolatedAsyncioTestCase):
         corps = appel.kwargs["json"]
         self.assertEqual(corps["model"], OLLAMA_MODEL)
         self.assertFalse(corps["stream"])
-        self.assertEqual(corps["format"], Classement.model_json_schema())
-        self.assertEqual(corps["format"]["properties"]["situation"]["enum"], list(SITUATIONS))
+        self.assertEqual(Classement.model_json_schema()["properties"]["situation"]["enum"], list(SITUATIONS))
+        self.assertEqual(set(corps["format"]["properties"]["situation"]["enum"]), {"ambigu", "hors_perimetre"})
         self.assertFalse(corps["format"]["additionalProperties"])
         self.assertEqual(corps["messages"][-1]["role"], "user")
-        self.assertTrue(corps["messages"][-1]["content"].endswith("Au secours ! =>"))
+        self.assertIn("Exemple => hors_perimetre", corps["messages"][-1]["content"])
+        self.assertTrue(corps["messages"][-1]["content"].endswith("Message du témoin =>"))
 
     async def test_rejet_des_sorties_non_conformes_sans_divulgation(self):
         for contenu in (
             "texte libre confidentiel",
             '{}',
-            '{"situation":"brulure"}',
+            '{"situation":"fracture"}',
+            '{"situation":"avc"}',  # situation connue mais hors des candidats proposés
             '{"situation":"arrêt cardiaque"}',
             '{"situation":"ambigu","consigne":"confidentiel"}',
             '{"situation":["inconscience","ambigu"]}',
@@ -109,7 +118,8 @@ class TestClassement(unittest.IsolatedAsyncioTestCase):
             cas = list(csv.DictReader(fichier))
         self.assertEqual(len({c["id"] for c in cas}), 20)
         self.assertEqual(len({Message(texte=c["texte"]).texte for c in cas}), 20)
-        self.assertEqual(Counter(c["attendu"] for c in cas), {s: 5 for s in SITUATIONS})
+        self.assertEqual(Counter(c["attendu"] for c in cas), {s: 5 for s in ("inconscience", "arret_cardiaque", "ambigu", "hors_perimetre")})
         self.assertEqual(set(EXEMPLES), set(SITUATIONS))
-        exemples = {texte for groupe in EXEMPLES.values() for texte in groupe}
+        exemples = {ex["texte"] for ex in CORPUS}
         self.assertTrue(exemples.isdisjoint(c["texte"] for c in cas))
+        self.assertEqual(len(lire_cas()), 180)

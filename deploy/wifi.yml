@@ -1,0 +1,8 @@
+# Activer explicitement sur un Wi-Fi de confiance. Garder aussi localhost.
+services:
+  nginx:
+    environment:
+      LAN_IP: ${LAN_IP:?Renseigner l'adresse IPv4 du PC sur le Wi-Fi}
+    ports:
+      - "${LAN_IP}:8080:80"
+      - "${LAN_IP}:8443:443"
