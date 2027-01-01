@@ -10,6 +10,16 @@
   "steps": [
     {
       "step_id": "etape_1",
+      "translations": {
+        "ar": {
+          "text": "تحقّق مما إذا كان المصاب لا يزال قادرًا على السعال بقوة والتنفس. لا تبحث أبدًا عن الجسم في فمه دون أن تراه.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "شوف واش المصاب ما زال يقدر يكحّ بقوة ويتنفس. ما تقلّبش على الحاجة ففمو بلا ما تكون كتشوفها.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Vérifie si la personne peut encore tousser avec force et respirer. Ne cherche jamais l’objet à l’aveugle dans sa bouche.",
       "question": "toux_efficace",
       "transitions": {
@@ -34,6 +44,16 @@
     },
     {
       "step_id": "etape_2",
+      "translations": {
+        "ar": {
+          "text": "شجّعه على السعال دون تدخّل ما دام سعاله فعّالًا. راقبه وتدخّل فورًا إذا لم يعد يسعل بفعالية.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "شجّعو يكحّ وما تدخّلش ما دام الكحّ ديالو فعّال. بقا تراقبو وإلا ما بقاش يقدر يكحّ مزيان تدخّل دغيا.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Encourage-la à tousser sans intervenir tant que la toux reste efficace. Surveille-la. Si elle ne peut plus tousser efficacement, agis immédiatement.",
       "question": "etat_obstruction",
       "transitions": {
@@ -62,6 +82,16 @@
     },
     {
       "step_id": "etape_3",
+      "translations": {
+        "ar": {
+          "text": "إذا لم يعد قادرًا على الكلام أو السعال بفعالية أو التنفس، فاطلب من شخص الاتصال بالإسعاف. أمِله إلى الأمام واضربه بقوة بين لوحي الكتف حتى خمس مرات. توقّف فور خروج الجسم أو فقدانه الوعي.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا ما بقاش يقدر يهضر ولا يكحّ مزيان ولا يتنفس، خلّي شي واحد يعيّط للإسعاف. ميّلو للقدّام وعطيه حتى لخمس ضربات قويين بين لوحي الكتاف. حبس دغيا إلا خرجات الحاجة ولا فقد الوعي.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si elle ne peut plus parler, tousser efficacement ou respirer, fais appeler les secours. Penche-la vers l’avant et donne jusqu’à cinq claques fermes entre les omoplates. Arrête dès que l’objet sort ou si elle perd connaissance.",
       "question": "etat_obstruction",
       "transitions": {
@@ -90,6 +120,16 @@
     },
     {
       "step_id": "etape_4",
+      "translations": {
+        "ar": {
+          "text": "إذا لم تنجح الضربات فضع قبضتك بين السرّة والأضلاع. اسحبها بيدك الأخرى بقوة وبسرعة نحوك وإلى الأعلى حتى خمس مرات. إذا استمر الانسداد فاتصل بالإسعاف فورًا إن لم يتصل أحد. توقّف إذا فقد وعيه أو خرج الجسم.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا ما نفعوش الضربات، حطّ قبضة يدك بين السرّة والضلوع. بيدك الأخرى جرّها دفعة وحدة لجهتك وللفوق حتى لخمس مرات. إلا بقا السدّ وما عيّط حتى واحد للإسعاف، عيّط دابا. حبس إلا فقد الوعي ولا خرجات الحاجة.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si les claques ont échoué, place ton poing entre le nombril et les côtes. Avec l’autre main, tire brusquement vers toi et vers le haut, jusqu’à cinq fois. Si l’obstruction persiste, appelle immédiatement les secours si personne ne l’a fait. Arrête si elle perd connaissance ou si l’objet sort.",
       "question": "etat_obstruction",
       "transitions": {
@@ -118,6 +158,16 @@
     },
     {
       "step_id": "etape_5",
+      "translations": {
+        "ar": {
+          "text": "بعد انسداد كامل اتصل بالإسعاف حتى لو عاد المصاب للتنفس. قد تكون هناك إصابة داخلية أو قطعة باقية في مجرى التنفس.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "من بعد ما تسدّ مجرى النفس كامل، عيّط للإسعاف حتى إلا رجع المصاب كيتنفس. يقدر يكون تجرح من الداخل ولا بقات شي قطعة فمجرى النفس.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Après une obstruction complète, contacte les secours même si la personne respire à nouveau. Une blessure interne ou un fragment resté dans les voies respiratoires est possible.",
       "question": null,
       "transitions": {},
@@ -129,6 +179,16 @@
     },
     {
       "step_id": "etape_6",
+      "translations": {
+        "ar": {
+          "text": "اتصل بالإسعاف فورًا وصف التنفس والسعال. إذا فقد المصاب وعيه أثناء الانسداد فابدأ الإنعاش. إذا لم يعد قادرًا على الكلام أو التنفس أو السعال بفعالية فأبلغهم فورًا واتبع تعليماتهم.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "عيّط للإسعاف دابا ووصف ليهم النفس والكحّة. إلا فقد الوعي ومجرى النفس مسدود، بدا الإنعاش. إلا ما بقاش يقدر يهضر ولا يتنفس ولا يكحّ مزيان، خبّرهم دغيا وتبع تعليماتهم.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Appelle immédiatement les secours et décris la respiration et la toux. Si la personne perd connaissance pendant l’obstruction, commence la réanimation. Si elle ne peut plus parler, respirer ou tousser efficacement, signale-le immédiatement et suis les consignes de l’opérateur.",
       "question": null,
       "transitions": {},
@@ -140,6 +200,16 @@
     },
     {
       "step_id": "etape_7",
+      "translations": {
+        "ar": {
+          "text": "إذا استمر السعال بعد زوال الانسداد أو صعب على المصاب البلع أو ظلّ يشعر بجسم في حلقه، فاطلب مشورة طبية.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا بقات الكحّة من بعد ما تحلّ مجرى النفس، ولا صعاب عليه يبلع، ولا بقا كيحس بشي حاجة فحلقو، استاشر طبيب.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si la toux persiste après le dégagement, si la personne a du mal à avaler ou si elle sent encore un objet dans sa gorge, demande un avis médical.",
       "question": null,
       "transitions": {},
@@ -151,6 +221,16 @@
     },
     {
       "step_id": "etape_8",
+      "translations": {
+        "ar": {
+          "text": "إذا استمر الانسداد فاطلب الاتصال بالإسعاف فورًا. هل المصابة حامل أو هل يتعذّر عليك إحاطة بطن المصاب بذراعيك؟",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "إلا بقا مجرى النفس مسدود، خلّي شي واحد يعيّط للإسعاف دابا. واش المصابة حاملة، ولا ما قدرتيش تدوّر دراعيك على كرش المصاب؟",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Si l’obstruction persiste, fais alerter les secours immédiatement. La personne est-elle enceinte ou est-il impossible d’entourer son abdomen avec tes bras ?",
       "question": "grossesse_ou_abdomen_inaccessible",
       "transitions": {
@@ -175,6 +255,16 @@
     },
     {
       "step_id": "etape_9",
+      "translations": {
+        "ar": {
+          "text": "تجنّب الضغط على البطن. قف خلف المصاب ومرّر ذراعيك تحت إبطيه ووجّه إلى منتصف عظم القصّ حتى خمس ضغطات سريعة نحوك. توقّف فور زوال الانسداد أو فقدانه الوعي.",
+          "review": {"reviewer": null, "date": null}
+        },
+        "darija": {
+          "text": "ما تضغطش على الكرش. وقف من ورا المصاب، دوّز دراعيك من تحت باطيه ودير حتى لخمس ضغطات سريعين لجهتك فوسط العظمة اللي فوسط الصدر. حبس دغيا إلا تحلّ مجرى النفس ولا فقد الوعي.",
+          "review": {"reviewer": null, "date": null}
+        }
+      },
       "text": "Évite les poussées abdominales. Place-toi derrière la personne, passe les bras sous ses aisselles et effectue jusqu’à cinq poussées rapides vers toi au milieu du sternum. Arrête dès que l’obstruction se libère ou si elle perd connaissance.",
       "question": "etat_obstruction",
       "transitions": {

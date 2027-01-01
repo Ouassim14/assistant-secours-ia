@@ -62,6 +62,11 @@ async def _ingest_protocol(
                 ),
                 "step_id": step.step_id,
                 "text": step.text,
+                "translations": {
+                    language: translation.model_dump(mode="json")
+                    for language, translation in step.translations.items()
+                    if translation.review.approved
+                },
                 "source": step.source.model_dump(mode="json"),
                 "question": step.question,
                 "transitions": {

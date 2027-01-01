@@ -17,6 +17,7 @@ from api.classification import (
     classer,
 )
 from api.parcours import router as routeur_parcours
+from api.graph.routes import router as routeur_decision
 from api.recherche import BASE, EMBED_MODEL, QDRANT_URL, indexer
 
 
@@ -32,6 +33,7 @@ async def demarrage(app: FastAPI):
 
 app = FastAPI(lifespan=demarrage, docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(routeur_parcours)
+app.include_router(routeur_decision)
 
 
 def erreur(statut: int, code: str, message: str) -> JSONResponse:
@@ -40,6 +42,8 @@ def erreur(statut: int, code: str, message: str) -> JSONResponse:
 
 @app.exception_handler(RequestValidationError)
 async def entree_invalide(request: Request, exc: RequestValidationError):
+    if request.url.path == "/api/decision":
+        return erreur(422, "decision_invalide", "Paramètres de décision invalides.")
     return erreur(422, "message_invalide", "Un texte de 1 à 500 caractères est attendu.")
 
 

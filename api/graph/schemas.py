@@ -1,6 +1,6 @@
 """Contrats des fiches de protocole et de l'arbre de décision."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -101,7 +101,39 @@ class ProtocolTransition(StrictModel):
         )
 
 
+Language = Literal["fr", "ar", "darija"]
+TranslationLanguage = Literal["ar", "darija"]
+
+
+class TranslationReview(StrictModel):
+    reviewer: str | None
+    date: date | None
+
+    @property
+    def approved(self) -> bool:
+        return bool(self.reviewer and self.reviewer.strip() and self.date and self.date <= date.today())
+
+
+class Translation(StrictModel):
+    text: str = Field(min_length=1, pattern=r"\S")
+    review: TranslationReview
+
+
+class TranslationNotReviewed(PermissionError):
+    """La traduction demandée est absente ou sa relecture est incomplète."""
+
+
 class ProtocolStep(StrictModel):
+    translations: dict[TranslationLanguage, Translation] = Field(default_factory=dict, exclude=True)
+
+    def instruction(self, langue: Language) -> str:
+        if langue == "fr":
+            return self.text
+        translation = self.translations.get(langue)
+        if translation is None or not translation.review.approved:
+            raise TranslationNotReviewed(langue)
+        return translation.text
+
     step_id: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]*$")
     text: str = Field(min_length=1)
     source: SourceCitation
@@ -160,6 +192,7 @@ class ProtocolDocument(StrictModel):
 
 
 class DecisionInput(StrictModel):
+    langue: Language = "fr"
     situation: ResponsiveProtocol | None = None
     repond_il: PresenceResponse | None = None
     respire_t_il: BreathingResponse | None = None

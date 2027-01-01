@@ -8,6 +8,7 @@ from api.graph.retrieval import get_protocol_step
 from api.graph.schemas import (
     DecisionInput,
     DecisionResult,
+    Language,
     ProtocolId,
     ProtocolStep,
     ProtocolTransition,
@@ -21,6 +22,7 @@ SAFETY = "Vérifie que tu peux intervenir sans danger pour toi ou les autres."
 
 
 class _DecisionState(TypedDict, total=False):
+    langue: Language
     repond_il: Literal["oui", "non", "incertain"] | None
     respire_t_il: Literal["oui", "non", "anormale", "incertain"] | None
     question: Question | None
@@ -92,7 +94,7 @@ async def _instruction(state: _DecisionState) -> dict:
     if protocol_id is None or step_id is None:
         raise RuntimeError("Le nœud de récupération exige un protocole et une étape.")
     step = await get_protocol_step(protocol_id, step_id)
-    return {"instruction": step.text, "question": step.question}
+    return {"instruction": step.instruction(state["langue"]), "question": step.question}
 
 
 async def _advance(state: _DecisionState) -> dict:
@@ -137,7 +139,7 @@ async def _advance(state: _DecisionState) -> dict:
         "situation": target.protocol_id,
         "protocol_id": target.protocol_id,
         "step_id": target.step_id,
-        "instruction": next_step.text,
+        "instruction": next_step.instruction(state["langue"]),
     }
 
 

@@ -11,7 +11,7 @@ from api.graph.retrieval import (
     ProtocolStepNotFound,
     get_protocol_step,
 )
-from api.graph.schemas import ProtocolDocument, ProtocolStep, SourceCitation
+from api.graph.schemas import ProtocolDocument, ProtocolStep, SourceCitation, Translation
 
 
 def fiche(status="valide"):
@@ -131,8 +131,16 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
             self.fail(f"Requête Qdrant inattendue : {request.method} {request.url}")
 
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            await ingest_protocol(fiche(), client=client)
+            document = fiche()
+            document.steps[0].translations.update({
+                "ar": Translation(text="اختبار", review={"reviewer": "Test", "date": "2025-01-01"}),
+                "darija": Translation(text="مسودة", review={"reviewer": None, "date": None}),
+            })
+            await ingest_protocol(document, client=client)
             step = await get_protocol_step("inconscience", "etape_1", client=client)
+
+        self.assertEqual(set(stored_points[0]["payload"]["translations"]), {"ar"})
+        self.assertEqual(step.instruction("ar"), "اختبار")
 
         self.assertEqual(step.text, "Texte fictif de test.\nConserver les espaces.")
         self.assertEqual(step.question, "continuer")
