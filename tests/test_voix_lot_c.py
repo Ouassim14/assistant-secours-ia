@@ -1,5 +1,6 @@
 """Tests de la voix (lot C, S2-C4) : route /api/voix et service voice/, sans vrai modèle."""
 
+import importlib.util
 import unittest
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
@@ -58,6 +59,8 @@ class TestRouteVoix(unittest.TestCase):
         self.assertEqual((r.status_code, r.json()["erreur"]["code"]), (401, "non_autorise"))
 
 
+# L'image Docker de l'API ne contient pas voice/ : ces tests ne tournent que depuis le dépôt.
+@unittest.skipUnless(importlib.util.find_spec("voice") is not None, "voice/ absent (image Docker de l'API)")
 class TestServiceVoice(unittest.TestCase):
     def setUp(self):
         from voice import app as service

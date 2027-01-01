@@ -31,6 +31,9 @@ services:
       QDRANT_URL: http://qdrant:6333
       LANGCHAIN_TRACING_V2: "false"
       LANGSMITH_TRACING: "false"
+      # Lot C : vide = secret aléatoire à chaque démarrage (sessions en mémoire).
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      VOICE_URL: http://voice:9000
     networks: [proxy, prive]
     depends_on:
       ollama:
@@ -74,6 +77,23 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
     networks: [prive]
+
+  # Transcription locale du lot C, optionnelle : docker compose --profile voix up -d --wait
+  # Sans ce service, /api/voix répond 503 et la page garde le clavier et les boutons.
+  voice:
+    profiles: [voix]
+    build:
+      context: ./voice
+      args:
+        WHISPER_MODEL: ${WHISPER_MODEL:-small}
+    networks: [prive]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=30)"]
+      interval: 30s
+      timeout: 35s
+      retries: 3
+      start_period: 2m
+      start_interval: 3s
 
 networks:
   entree: {}

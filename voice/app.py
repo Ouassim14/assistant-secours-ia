@@ -22,8 +22,10 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 @lru_cache(maxsize=1)
 def modele():
+    import onnxruntime  # filtre VAD de faster-whisper ; le réseau interne bloque déjà toute sortie
     from faster_whisper import WhisperModel  # import tardif : les tests n'en ont pas besoin
 
+    onnxruntime.disable_telemetry_events()
     return WhisperModel(MODELE, device="cpu", compute_type="int8",
                         download_root=DOSSIER_MODELES, local_files_only=True)
 
