@@ -23,7 +23,9 @@ RACINE = Path(__file__).parents[1]
 AVEC_WEB = unittest.skipUnless((RACINE / "web" / "i18n.js").exists(), "web/ absent (image Docker de l'API)")
 CHAMPS_BILAN = {"conscience", "respiration", "mecanisme", "localisation", "situation"}
 BOUTONS_CONTRAT = {"oui", "non", "ne_sait_pas", "anormale", "fait", "reessayer", "aucune",
-                   *parcours.CHOIX_SITUATIONS}
+                   *parcours.CHOIX_SITUATIONS,
+                   # fiches étouffement et brûlure (lot B, S2-B2)
+                   "liberee", "persiste", "inconscient", "thermique", "chimique", "electrique"}
 
 
 class BaseApi(unittest.TestCase):
@@ -186,7 +188,7 @@ class TestParcours(BaseApi):
 def etapes_fictives_des_fiches() -> dict:
     """Structure réelle des fiches (questions, transitions), textes remplacés par [TEST]."""
     etapes = {}
-    for protocol_id in ("inconscience", "arret_cardiaque"):
+    for protocol_id in parcours.CHOIX_SITUATIONS:
         document = ProtocolDocument.model_validate_json(
             (RACINE / "data" / "protocoles" / f"{protocol_id}.json").read_text(encoding="utf-8"))
         for step in document.steps:
@@ -237,6 +239,76 @@ class TestArbreLotB(BaseApi):
         self.assertEqual((c["etape_id"], c["situation"]), ("arret_cardiaque.etape_1", "arret_cardiaque"))
         self.assertEqual(self.bilan()["mecanisme"], "pas de traumatisme signalé")
         self.assertEqual(self.bilan()["respiration"], "respiration anormale")
+
+    def test_chaque_question_des_fiches_a_ses_boutons(self):
+        """Tout bouton proposé correspond à une réponse prévue par le lot B, et inversement."""
+        from api.adaptateur import BOUTONS_PAR_QUESTION, REPONSES_ARBRE
+        from api.graph.schemas import _RESPONSES_BY_QUESTION
+        for question, attendues in _RESPONSES_BY_QUESTION.items():
+            with self.subTest(question=question):
+                boutons = BOUTONS_PAR_QUESTION[question]
+                self.assertEqual({REPONSES_ARBRE[b] for b in boutons}, set(attendues))
+                for b in boutons:
+                    self.assertIn(b, parcours.LIBELLES)
+
+    def test_situation_consciente_classee_demande_dabord_si_elle_repond(self):
+        for situation, premiers_boutons in (
+            ("etouffement", ["oui", "non", "ne_sait_pas"]),
+            ("hemorragie", ["oui", "non", "ne_sait_pas"]),
+            ("brulure", ["thermique", "chimique", "electrique", "ne_sait_pas"]),
+            ("avc", ["fait"]),
+        ):
+            with self.subTest(situation=situation):
+                self.classement.return_value = Classement(situation=situation)
+                c = self.demarrer()
+                self.assertEqual(c["etape_id"], "triage.repond_il")  # aucun geste avant identification
+                c = self.suivre("oui")
+                self.assertEqual((c["etape_id"], c["situation"]), (f"{situation}.etape_1", situation))
+                self.assertEqual(c["consigne"], f"[TEST] fiche {situation} etape_1")
+                self.assertEqual([b["id"] for b in c["boutons"]], premiers_boutons)
+                self.assertEqual(self.bilan()["conscience"], "répond")
+
+    def test_situation_consciente_qui_ne_repond_pas_passe_a_la_respiration(self):
+        self.classement.return_value = Classement(situation="hemorragie")
+        self.demarrer()
+        c = self.suivre("non")
+        self.assertEqual(c["etape_id"], "triage.respire_t_il")
+        c = self.suivre("non")
+        self.assertEqual(c["etape_id"], "arret_cardiaque.etape_1")
+
+    def test_etouffement_complet_jusqua_la_fin(self):
+        self.classement.return_value = Classement(situation="etouffement")
+        self.demarrer()
+        c = self.suivre("oui", "non")  # répond ; ne tousse plus efficacement -> etape_3
+        self.assertEqual(c["etape_id"], "etouffement.etape_3")
+        self.assertEqual(c["question"], parcours.QUESTIONS["etat_obstruction"])
+        self.assertEqual([b["id"] for b in c["boutons"]], ["liberee", "persiste", "inconscient", "ne_sait_pas"])
+        c = self.suivre("liberee")
+        self.assertEqual((c["etape_id"], c["fin"]), ("etouffement.etape_5", True))
+        self.assertEqual(self.bilan()["situation"], "etouffement")
+
+    def test_etouffement_perte_de_connaissance_mene_a_larret(self):
+        self.classement.return_value = Classement(situation="etouffement")
+        self.demarrer()
+        c = self.suivre("oui", "oui", "inconscient")
+        self.assertEqual((c["etape_id"], c["situation"]), ("arret_cardiaque.etape_1", "arret_cardiaque"))
+        self.assertEqual(self.bilan()["conscience"], "ne répond pas")
+
+    def test_choix_dune_situation_consciente_apres_ambiguite(self):
+        self.classement.return_value = Classement(situation="ambigu")
+        self.demarrer()
+        c = self.suivre("oui", "brulure")
+        self.assertEqual(c["etape_id"], "triage.repond_il")
+        c = self.suivre("oui", "chimique")
+        self.assertEqual(c["etape_id"], "brulure.etape_5")
+        self.assertEqual(self.bilan()["situation"], "brulure")
+
+    def test_reponse_dune_autre_fiche_refusee(self):
+        self.classement.return_value = Classement(situation="brulure")
+        self.demarrer()
+        self.suivre("oui")
+        r = self.reponse("brulure.etape_1", "liberee")
+        self.assertEqual(r.json()["erreur"]["code"], "reponse_invalide")
 
     def test_session_garde_protocole_et_etape_et_appelle_larbre(self):
         sid = self.session()
@@ -409,7 +481,7 @@ class TestAmbiguite(BaseApi):
 
 
 class TestSituationsSansFicheClassees(BaseApi):
-    """Le classement du lot A (sprint 2) renvoie aussi des situations sans fiche."""
+    """Parcours fictif : aucune fiche pour ces situations, donc repli prudent sans triage."""
 
     def test_repli_prudent_sans_triage(self):
         for situation in ("etouffement", "hemorragie", "brulure", "avc"):

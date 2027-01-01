@@ -20,6 +20,13 @@ REPONSES_ARBRE = {
     "ne_sait_pas": "incertain",
     "anormale": "anormale",
     "fait": "continuer",
+    # Fiches étouffement et brûlure (S2-B2)
+    "liberee": "liberee",
+    "persiste": "persiste",
+    "inconscient": "inconscient",
+    "thermique": "thermique",
+    "chimique": "chimique",
+    "electrique": "electrique",
 }
 
 # Question de l'arbre -> boutons proposés (et seuls acceptés).
@@ -28,7 +35,18 @@ BOUTONS_PAR_QUESTION: dict[str, tuple[str, ...]] = {
     "respire_t_il": ("oui", "non", "anormale", "ne_sait_pas"),
     "traumatisme_possible": ("oui", "non", "ne_sait_pas"),
     "continuer": ("fait",),
+    "repond_encore": ("oui", "non", "ne_sait_pas"),
+    "toux_efficace": ("oui", "non", "ne_sait_pas"),
+    "etat_obstruction": ("liberee", "persiste", "inconscient", "ne_sait_pas"),
+    "grossesse_ou_abdomen_inaccessible": ("oui", "non", "ne_sait_pas"),
+    "objet_plante": ("oui", "non", "ne_sait_pas"),
+    "saignement_controle": ("oui", "non", "ne_sait_pas"),
+    "cause_brulure": ("thermique", "chimique", "electrique", "ne_sait_pas"),
 }
+
+# Fiches où la personne peut encore répondre : l'arbre du lot B demande d'abord
+# « répond-elle ? » ; oui -> la fiche, non ou incertain -> la respiration.
+SITUATIONS_CONSCIENTES = ("etouffement", "hemorragie", "brulure", "avc")
 
 SITUATIONS_TERMINALES = ("ambigu", "hors_perimetre")
 LANGUES_TRADUITES = ("ar", "ary")
@@ -129,6 +147,8 @@ class ParcoursFiches:
         return await self._decider({})
 
     async def entrer(self, situation: str) -> Etape:
+        if situation in SITUATIONS_CONSCIENTES:
+            return await self._decider({"situation": situation})
         respiration = {"inconscience": "oui", "arret_cardiaque": "non"}.get(situation)
         if respiration is None:
             raise FicheIndisponible(situation)

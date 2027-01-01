@@ -48,6 +48,15 @@ class TestRouteVoix(unittest.TestCase):
             r = self.envoyer()
         self.assertEqual((r.status_code, r.json()["erreur"]["code"]), (503, "voix_indisponible"))
 
+    def test_audio_illisible_nest_pas_une_panne(self):
+        """Le service répond 422 : le témoin peut réessayer, la voix n'est pas « indisponible »."""
+        reponse = httpx.Response(422, request=httpx.Request("POST", "http://voice:9000/transcrire"),
+                                 json={"erreur": {"code": "audio_invalide", "message": "Transcription impossible."}})
+        with patch.dict("os.environ", {"VOICE_URL": "http://voice:9000"}), \
+                patch.object(httpx.AsyncClient, "post", AsyncMock(return_value=reponse)):
+            r = self.envoyer()
+        self.assertEqual((r.status_code, r.json()["erreur"]["code"]), (422, "audio_invalide"))
+
     def test_entrees_refusees(self):
         for corps, type_audio, statut in ((AUDIO, "text/plain", 415), (b"", "audio/webm", 422),
                                           (b"0" * (voix.TAILLE_MAX_AUDIO + 1), "audio/webm", 413)):

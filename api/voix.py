@@ -14,6 +14,10 @@ DELAI_TRANSCRIPTION = 30
 LANGUES_WHISPER = {"fr": "fr", "ar": "ar", "ary": "ar"}  # Whisper n'a pas de code darija
 
 
+class AudioIllisible(Exception):
+    """Le service voice a refusé l'enregistrement (vide, illisible) : le témoin peut réessayer."""
+
+
 class VoixIndisponible(Exception):
     """Service absent, en panne ou réponse inexploitable."""
 
@@ -38,6 +42,8 @@ async def transcrire(audio: bytes, type_audio: str, langue: str) -> str:
                 content=audio,
                 headers={"Content-Type": type_audio},
             )
+            if reponse.status_code == 422:
+                raise AudioIllisible
             reponse.raise_for_status()
         return _Transcription.model_validate_json(reponse.content).texte.strip()[:500]
     except (httpx.HTTPError, ValidationError):

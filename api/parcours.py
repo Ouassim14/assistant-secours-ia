@@ -30,10 +30,11 @@ from api.adaptateur import (
     FicheIndisponible,
     Parcours,
     ParcoursFiches,
+    SITUATIONS_CONSCIENTES,
     Source,
 )
 from api.classification import Message, classer
-from api.voix import TAILLE_MAX_AUDIO, VoixIndisponible, transcrire
+from api.voix import TAILLE_MAX_AUDIO, AudioIllisible, VoixIndisponible, transcrire
 
 journal = logging.getLogger(__name__)
 
@@ -157,6 +158,14 @@ QUESTIONS = {
     "traumatisme_possible": "[TEST] Y a-t-il pu avoir un choc, une chute ou un accident ?",
     "besoin_aide": "[TEST] Une personne a-t-elle besoin d'aide en ce moment ?",
     "choix_situation": "[TEST] Quelle situation correspond le mieux ?",
+    # Questions des fiches du lot B dont le texte ne pose pas toujours la question.
+    "repond_encore": "[TEST] La personne répond-elle toujours ?",
+    "toux_efficace": "[TEST] La personne peut-elle encore tousser fort ?",
+    "etat_obstruction": "[TEST] Où en est l'obstruction ?",
+    "grossesse_ou_abdomen_inaccessible": "[TEST] La personne est-elle enceinte, ou impossible à entourer avec vos bras ?",
+    "objet_plante": "[TEST] Un objet est-il planté dans la plaie ?",
+    "saignement_controle": "[TEST] Le saignement est-il maîtrisé ?",
+    "cause_brulure": "[TEST] Quelle est la cause de la brûlure ?",
 }
 TEXTE_REPLI = ("[TEST] Aucune consigne validée n'est disponible pour cette situation. "
                "Restez en ligne avec les secours (141, 15 ou 112) et suivez les instructions de l'opérateur.")
@@ -179,9 +188,15 @@ LIBELLES = {
     "brulure": "Brûlure",
     "avc": "AVC",
     "aucune": "Aucune de ces situations",
+    "liberee": "C'est débloqué",
+    "persiste": "Toujours bloqué",
+    "inconscient": "Ne répond plus",
+    "thermique": "Chaleur, flamme ou liquide chaud",
+    "chimique": "Produit chimique",
+    "electrique": "Électricité",
 }
 CHOIX_SITUATIONS = ("inconscience", "arret_cardiaque", "etouffement", "hemorragie", "brulure", "avc")
-SITUATIONS_AVEC_FICHE = ("inconscience", "arret_cardiaque")
+SITUATIONS_AVEC_FICHE = CHOIX_SITUATIONS  # six fiches du lot B (S2-B2)
 
 SOURCE_LOT_C = Source(organisme="[TEST] Assistant secours IA – lot C",
                       reference="[TEST] question de tri ou message de repli, non relu")
@@ -202,6 +217,8 @@ RELEVES = {
                                      "anormale": "respiration anormale", "ne_sait_pas": "ne sait pas"}),
     "traumatisme_possible": ("mecanisme", {"oui": "traumatisme possible", "non": "pas de traumatisme signalé",
                                            "ne_sait_pas": "traumatisme incertain"}),
+    "repond_encore": ("conscience", {"oui": "répond", "non": "ne répond pas", "ne_sait_pas": "ne sait pas"}),
+    "etat_obstruction": ("conscience", {"inconscient": "ne répond pas"}),
 }
 
 # Parcours actif : l'arbre du lot B par défaut ; api/dev.py et les tests le remplacent.
@@ -370,8 +387,9 @@ async def _demarrer(etat: EtatSession, situation: str) -> Etape:
         return AMBIGU_QUESTION
     if situation == "hors_perimetre":
         return SUSPENDU
-    if situation in CHOIX_SITUATIONS and situation not in SITUATIONS_AVEC_FICHE:
-        return REPLI_DEFINITIF  # étouffement, hémorragie, brûlure, AVC : aucune fiche (classement du lot A)
+    if situation in SITUATIONS_CONSCIENTES:
+        # Classement du lot A : l'arbre demande « répond-elle ? » avant d'ouvrir la fiche.
+        return await _executer(etat, ("entrer", situation))
     return await _executer(etat, ("trier",))
 
 
@@ -579,6 +597,9 @@ async def voix(request: Request, auth: Authentifie, langue: str | None = None) -
         raise ErreurParcours(422, "audio_invalide", "Enregistrement vide.")
     try:
         texte = await transcrire(bytes(audio), type_audio, langue if langue in LANGUES else auth[1].langue)
+    except AudioIllisible:
+        raise ErreurParcours(422, "audio_invalide",
+                             "Enregistrement non compris : réessayez ou utilisez le clavier.") from None
     except VoixIndisponible:
         raise ErreurParcours(503, "voix_indisponible",
                              "Reconnaissance vocale indisponible : utilisez le clavier ou les boutons.") from None

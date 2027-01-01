@@ -54,7 +54,8 @@
     const table = I18N[etat.langue] || {};
     let texte = table[cle] !== undefined ? table[cle] : (I18N.fr || {})[cle];
     if (texte === undefined) return null;
-    for (const [nom, valeur] of Object.entries(variables || {})) texte = texte.replace(`{${nom}}`, valeur);
+    // Isoler chaque valeur (FSI…PDI) : en arabe, « -5.834 » ne doit pas devenir « 5.834- ».
+    for (const [nom, valeur] of Object.entries(variables || {})) texte = texte.replace(`{${nom}}`, "\u2068" + valeur + "\u2069");
     return texte;
   }
 
@@ -460,7 +461,7 @@
       etatMicro(r.texte ? "micro_texte_ajoute" : "micro_indisponible");
     } catch (err) {
       gererErreurSession(err);
-      etatMicro(err.code === "voix_indisponible" ? "voix_indisponible" : "micro_indisponible");
+      etatMicro({ voix_indisponible: "voix_indisponible", audio_invalide: "micro_incompris" }[err.code] || "micro_indisponible");
     } finally {
       el.micro.disabled = false;
     }
