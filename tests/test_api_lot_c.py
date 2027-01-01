@@ -5,6 +5,7 @@ import json
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import httpx
@@ -18,6 +19,8 @@ from api.graph.schemas import ProtocolDocument, ProtocolStep
 from api.main import app
 
 RACINE = Path(__file__).parents[1]
+# L'image Docker de l'API ne contient pas web/ : ces tests ne tournent que depuis le dépôt.
+AVEC_WEB = unittest.skipUnless((RACINE / "web" / "i18n.js").exists(), "web/ absent (image Docker de l'API)")
 CHAMPS_BILAN = {"conscience", "respiration", "mecanisme", "localisation", "situation"}
 BOUTONS_CONTRAT = {"oui", "non", "ne_sait_pas", "anormale", "fait", "reessayer", "aucune",
                    *parcours.CHOIX_SITUATIONS}
@@ -285,6 +288,51 @@ class TestArbreLotB(BaseApi):
         self.lecture.side_effect = lambda p, s: self.etapes[(p, s)]
         self.assertEqual(self.suivre("reessayer")["etape_id"], "arret_cardiaque.etape_1")
 
+    def test_fiches_non_chargees_dans_qdrant_repli_definitif(self):
+        """Constaté en bout en bout : collection « protocoles » absente -> Qdrant répond 404."""
+        requete = httpx.Request("POST", "http://qdrant:6333/collections/protocoles/points/scroll")
+        for statut, attendu in ((404, "fin.repli"), (503, "repli.service")):
+            with self.subTest(statut=statut):
+                self.lecture.side_effect = httpx.HTTPStatusError(
+                    "x", request=requete, response=httpx.Response(statut, request=requete))
+                self.demarrer()
+                self.assertEqual(self.suivre("non", "oui")["etape_id"], attendu)
+
+    def test_traduction_de_fiche_relue_affichee_sinon_francais(self):
+        """Fausse traduction au format proposé au lot B ; aucune consigne réelle."""
+        revue = {"reviewer": "Relecteur fictif", "validated_at": "2027-01-01T10:00:00Z"}
+        traductions = {
+            "ar": {"text": "[TEST] ترجمة وهمية مراجَعة", "review": revue},
+            "ary": {"text": "[TEST] ترجمة ما مراجعاش", "review": None},  # non relue : ignorée
+        }
+
+        async def lecture_traduite(p, s):
+            etape = self.etapes[(p, s)]
+            return SimpleNamespace(source=etape.source, translations=traductions)
+
+        self.enterContext(patch.object(parcours, "PARCOURS",
+                                       ParcoursFiches(decide=self.decide, obtenir_etape=lecture_traduite)))
+        self.client.post("/api/session", json={"langue": "ar"})
+        self.message()
+        c = self.suivre("non", "non")
+        self.assertEqual(c["etape_id"], "arret_cardiaque.etape_1")
+        self.assertEqual((c["consigne"], c["langue_consigne"]), ("[TEST] ترجمة وهمية مراجَعة", "ar"))
+        attendu_fr = ("[TEST] fiche arret_cardiaque etape_1", "fr")
+        for langue in ("ary", "fr"):
+            etape = self.client.post("/api/langue", json={"langue": langue}).json()["etape"]
+            self.assertEqual((etape["consigne"], etape["langue_consigne"]), attendu_fr, langue)
+
+    def test_traductions_incompletes_ignorees(self):
+        from api.adaptateur import traductions_relues
+        revue = {"reviewer": "R", "validated_at": "2027-01-01"}
+        for brutes in ({"ar": {"text": "x"}}, {"ar": {"text": "", "review": revue}},
+                       {"ar": {"text": "x", "review": {"reviewer": " ", "validated_at": "2027"}}},
+                       {"en": {"text": "x", "review": revue}}, None):
+            self.assertEqual(traductions_relues(SimpleNamespace(translations=brutes)), {}, brutes)
+        self.assertEqual(traductions_relues(SimpleNamespace(translations={"ary": {"text": "x", "review": revue}})),
+                         {"ary": "x"})
+        self.assertEqual(traductions_relues(self.etapes[("inconscience", "etape_1")]), {})  # schéma actuel
+
     def test_vraies_fiches_a_relire_jamais_affichees(self):
         """Lecture réelle (lot B) d'une fiche du dépôt, Qdrant simulé : statut a_relire."""
         document = json.loads((RACINE / "data/protocoles/inconscience.json").read_text(encoding="utf-8"))
@@ -360,6 +408,19 @@ class TestAmbiguite(BaseApi):
                 self.assertEqual(self.bilan()["localisation"], "Repère : Gare routière")
 
 
+class TestSituationsSansFicheClassees(BaseApi):
+    """Le classement du lot A (sprint 2) renvoie aussi des situations sans fiche."""
+
+    def test_repli_prudent_sans_triage(self):
+        for situation in ("etouffement", "hemorragie", "brulure", "avc"):
+            with self.subTest(situation=situation):
+                self.classement.return_value = Classement(situation=situation)
+                self.session()
+                c = self.message("Texte fictif").json()
+                self.assertEqual((c["etape_id"], c["repli"], c["fin"], c["situation"]),
+                                 ("fin.repli", True, True, situation))
+
+
 class TestHorsPerimetre(BaseApi):
     situation_classee = "hors_perimetre"
 
@@ -400,6 +461,7 @@ class TestLangues(BaseApi):
             c = parcours._consigne(etat)
             self.assertEqual((c.consigne, c.langue_consigne), attendu)
 
+    @AVEC_WEB
     def test_fichier_de_traductions_complet(self):
         source = (RACINE / "web" / "i18n.js").read_text(encoding="utf-8")
         traductions = json.loads(source[source.index("{"): source.rindex("}") + 1])
@@ -419,6 +481,48 @@ class TestLangues(BaseApi):
         for langue in ("ar", "ary"):
             for cle in [c for c in cles if c.startswith(("q_", "texte_"))]:
                 self.assertTrue(traductions[langue][cle].startswith("[TEST]"), (langue, cle))
+
+    @AVEC_WEB
+    def test_aucun_texte_code_en_dur(self):
+        """Tout texte visible passe par i18n.js, sauf les numéros et le nom de chaque langue."""
+        from html.parser import HTMLParser
+
+        class Lecteur(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.pile, self.trous = [], []
+
+            def handle_starttag(self, tag, attrs):
+                self.pile.append((tag, dict(attrs)))
+
+            def handle_endtag(self, tag):
+                while self.pile and self.pile.pop()[0] != tag:
+                    pass
+
+            def handle_data(self, texte):
+                tag, attrs = self.pile[-1] if self.pile else ("", {})
+                if texte.strip() and tag not in ("script", "style") and "data-i18n" not in attrs \
+                        and "data-langue" not in attrs and not texte.strip().isdigit():
+                    self.trous.append(texte.strip())
+                for attr in ("placeholder", "aria-label"):
+                    if attr in attrs and f"data-i18n-{'aria' if attr == 'aria-label' else attr}" not in attrs:
+                        self.trous.append(f"{tag}[{attr}]")
+
+        lecteur = Lecteur()
+        lecteur.feed((RACINE / "web" / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(lecteur.trous, [])
+
+        import re
+        source = (RACINE / "web" / "i18n.js").read_text(encoding="utf-8")
+        cles = set(json.loads(source[source.index("{"): source.rindex("}") + 1])["fr"])
+        app = (RACINE / "web" / "app.js").read_text(encoding="utf-8")
+        utilisees = set(re.findall(r'\bt\("([a-z_0-9]+)"', app))
+        prefixes = {u for u in utilisees if u.endswith("_")}  # t("bouton_" + id), t("q_" + code)…
+        self.assertTrue(all(any(c.startswith(p) for c in cles) for p in prefixes))
+        utilisees -= prefixes
+        utilisees |= set(re.findall(r'"([a-z]+_[a-z_]+)"', app)) & {c for c in cles}  # clés passées en variable
+        self.assertTrue(utilisees)
+        self.assertEqual(utilisees - cles, set())
 
 
 # --------------------------------------------------------------------------- #
@@ -531,7 +635,8 @@ class TestPurgePeriodique(unittest.IsolatedAsyncioTestCase):
     def test_purge_lancee_au_demarrage_de_lapi(self):
         """Le cycle de vie du routeur est fusionné avec celui du lot A dans api.main."""
         purge = AsyncMock()
-        with patch("api.main.classer", AsyncMock()), patch.object(parcours, "_purge_periodique", purge):
+        with patch("api.main.classer", AsyncMock()), patch("api.main.indexer", AsyncMock()), \
+                patch.object(parcours, "_purge_periodique", purge):
             with TestClient(app):
                 pass
         purge.assert_awaited_once()

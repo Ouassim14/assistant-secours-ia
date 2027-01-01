@@ -370,6 +370,8 @@ async def _demarrer(etat: EtatSession, situation: str) -> Etape:
         return AMBIGU_QUESTION
     if situation == "hors_perimetre":
         return SUSPENDU
+    if situation in CHOIX_SITUATIONS and situation not in SITUATIONS_AVEC_FICHE:
+        return REPLI_DEFINITIF  # étouffement, hémorragie, brûlure, AVC : aucune fiche (classement du lot A)
     return await _executer(etat, ("trier",))
 
 

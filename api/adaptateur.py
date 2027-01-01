@@ -8,6 +8,7 @@ from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
+import httpx
 from pydantic import BaseModel
 
 # Bouton de l'API -> réponse attendue par l'arbre du lot B.
@@ -28,6 +29,32 @@ BOUTONS_PAR_QUESTION: dict[str, tuple[str, ...]] = {
 }
 
 SITUATIONS_TERMINALES = ("ambigu", "hors_perimetre")
+LANGUES_TRADUITES = ("ar", "ary")
+
+
+def _en_dict(valeur) -> Mapping:
+    if isinstance(valeur, Mapping):
+        return valeur
+    return valeur.model_dump() if hasattr(valeur, "model_dump") else {}
+
+
+def traductions_relues(fiche) -> dict[str, str]:
+    """Traductions d'une étape de fiche, seulement si elles ont été relues.
+
+    Format proposé au lot B (même vocabulaire que ProtocolApproval) :
+        "translations": {"ar": {"text": "...", "review": {"reviewer": "...", "validated_at": "..."}}}
+    Une traduction sans relecteur ni date est ignorée : la page affiche alors le français
+    avec une mention. Le lot C ne traduit jamais une consigne lui-même.
+    """
+    textes = {}
+    for langue, brute in _en_dict(getattr(fiche, "translations", None) or {}).items():
+        traduction = _en_dict(brute)
+        revue = _en_dict(traduction.get("review") or {})
+        texte = traduction.get("text")
+        if (langue in LANGUES_TRADUITES and isinstance(texte, str) and texte.strip()
+                and str(revue.get("reviewer") or "").strip() and revue.get("validated_at")):
+            textes[langue] = texte
+    return textes
 
 
 class Source(BaseModel):
@@ -122,6 +149,10 @@ class ParcoursFiches:
         except (ProtocolNotValidated, ProtocolStepNotFound, DuplicateProtocolStep, ValueError) as exc:
             # ValueError couvre aussi les ValidationError : réponse ou fiche incohérente.
             raise FicheIndisponible(type(exc).__name__) from None
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 404:  # collection « protocoles » absente : fiches non chargées
+                raise FicheIndisponible("collection absente") from None
+            raise ServiceIndisponible(f"HTTP {exc.response.status_code}") from None
         except Exception as exc:
             raise ServiceIndisponible(type(exc).__name__) from None
 
@@ -139,6 +170,7 @@ class ParcoursFiches:
                 etape_id=f"{resultat.protocol_id}.{resultat.step_id}",
                 question=resultat.question,
                 texte=resultat.instruction,
+                textes=traductions_relues(fiche),
                 source=Source(**fiche.source.model_dump()),
                 situation=resultat.situation,
                 interne={"protocol_id": resultat.protocol_id, "step_id": resultat.step_id},
