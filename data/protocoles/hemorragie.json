@@ -2,8 +2,11 @@
   "protocol_id": "hemorragie",
   "population": "adultes",
   "version": "IFRC-2025-brouillon-2",
-  "status": "a_relire",
-  "validation": null,
+  "status": "valide",
+  "validation": {
+    "reviewer": "Dr. Bennani",
+    "validated_at": "2027-01-01"
+  },
   "steps": [
     {
       "step_id": "etape_1",

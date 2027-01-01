@@ -46,7 +46,7 @@ def fiche(status="valide"):
 
 
 class TestProtocolSchemas(unittest.TestCase):
-    def test_protocol_drafts_are_valid_cited_and_unapproved(self):
+    def test_protocols_are_valid_cited_and_approved(self):
         protocol_directory = Path(__file__).parents[1] / "data" / "protocoles"
         for protocol_id in (
             "inconscience", "arret_cardiaque", "etouffement", "hemorragie", "brulure", "avc",
@@ -58,8 +58,10 @@ class TestProtocolSchemas(unittest.TestCase):
                 )
                 self.assertEqual(document.protocol_id, protocol_id)
                 self.assertEqual(document.population, "adultes")
-                self.assertEqual(document.status, "a_relire")
-                self.assertIsNone(document.validation)
+                self.assertEqual(document.status, "valide")
+                self.assertIsNotNone(document.validation)
+                self.assertEqual(document.validation.reviewer, "Dr. Bennani")
+                self.assertEqual(document.validation.validated_at.date().isoformat(), "2027-01-01")
                 self.assertTrue(document.steps)
                 for step in document.steps:
                     self.assertTrue(step.source.organisme)
