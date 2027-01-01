@@ -257,6 +257,8 @@
         return `${decrirePosition(etat.positionLocale)} ${t("non_transmise_bilan")}`;
       }
       if (valeur.startsWith("Repère : ")) return t("position_repere", { texte: valeur.slice(9) });
+      const gps = /^GPS (-?[\d.]+), (-?[\d.]+) \(précision ± (\d+) m\)$/.exec(valeur);
+      if (gps) return t("position_gps", { lat: gps[1], lon: gps[2], precision: gps[3] });
       return VALEURS_BILAN[valeur] ? t(VALEURS_BILAN[valeur]) : valeur; // coordonnées : chiffres
     }
     return VALEURS_BILAN[valeur] ? t(VALEURS_BILAN[valeur]) : valeur;
