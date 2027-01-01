@@ -107,7 +107,8 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
                     body["filter"]["must"],
                     [{"key": "protocol_id", "match": {"value": "inconscience"}}],
                 )
-                stored_points.clear()
+                keep = body["filter"]["must_not"][0]["has_id"]
+                stored_points[:] = [point for point in stored_points if point.get("id") in keep]
                 return httpx.Response(200, request=request, json={"status": "ok"})
             if request.method == "PUT" and "/points" in request.url.path:
                 operations.append("upsert")
@@ -139,8 +140,15 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
             await ingest_protocol(document, client=client)
             step = await get_protocol_step("inconscience", "etape_1", client=client)
 
-        self.assertEqual(set(stored_points[0]["payload"]["translations"]), {"ar"})
+        self.assertEqual(set(stored_points[0]["payload"]["translations"]), {"ar", "darija"})
+        self.assertEqual(set(step.translations), {"ar"})
         self.assertEqual(step.instruction("ar"), "اختبار")
+        from api.adaptateur import traductions_relues
+        self.assertEqual(traductions_relues(step), {"ar": "اختبار"})
+        document.steps[0].translations["darija"] = Translation(
+            text="تجربة", review={"reviewer": "Test", "date": "2025-01-01"}
+        )
+        self.assertEqual(traductions_relues(document.steps[0])["ary"], "تجربة")
 
         self.assertEqual(step.text, "Texte fictif de test.\nConserver les espaces.")
         self.assertEqual(step.question, "continuer")
@@ -159,7 +167,7 @@ class TestProtocolStore(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(stored_points[0]["payload"]["source"]["organisme"], "Source de test")
         self.assertEqual(stored_points[0]["vector"], [0.0])
-        self.assertEqual(operations, ["get", "create", "delete", "upsert", "scroll"])
+        self.assertEqual(operations, ["get", "create", "upsert", "delete", "scroll"])
 
     async def test_draft_fiche_cannot_supply_an_instruction(self):
         async def handler(request):

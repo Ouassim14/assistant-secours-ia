@@ -39,6 +39,7 @@ class TestClassement(unittest.IsolatedAsyncioTestCase):
         self.ollama = self.enterContext(patch.object(httpx.AsyncClient, "post"))
         self.recherche = self.enterContext(patch("api.classification.rechercher", return_value=CORPUS[:3]))
         self.indexation = self.enterContext(patch("api.main.indexer"))
+        self.ingestion = self.enterContext(patch("api.main.ingest_all_protocols"))
 
     async def classer(self):
         return await self.client.request("POST", "/classer", json={"texte": "Message du témoin"})
@@ -48,6 +49,7 @@ class TestClassement(unittest.IsolatedAsyncioTestCase):
         async with demarrage(app):
             self.ollama.assert_awaited_once()
             self.indexation.assert_awaited_once()
+            self.ingestion.assert_awaited_once()
             self.assertTrue(self.ollama.await_args.kwargs["json"]["messages"])
 
     async def test_huit_sorties_et_requete_structuree(self):

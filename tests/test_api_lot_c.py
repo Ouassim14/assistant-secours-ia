@@ -264,10 +264,10 @@ class TestArbreLotB(BaseApi):
         self.assertEqual(self.code(r), "reponse_invalide")
         self.assertEqual(self.decide.await_count, appels)
 
-    def test_respiration_incertaine_mene_au_choix_de_situation(self):
+    def test_respiration_incertaine_apres_inconscience_mene_a_arret_cardiaque(self):
         self.demarrer()
         c = self.suivre("non", "oui", "non", "fait", "ne_sait_pas")
-        self.assertEqual(c["etape_id"], "ambigu.choix")
+        self.assertEqual(c["etape_id"], "arret_cardiaque.etape_1")
 
     def test_fiche_non_validee_repli_prudent(self):
         self.lecture.side_effect = ProtocolNotValidated("inconscience")
@@ -333,12 +333,12 @@ class TestArbreLotB(BaseApi):
                          {"ary": "x"})
         self.assertEqual(traductions_relues(self.etapes[("inconscience", "etape_1")]), {})  # schéma actuel
 
-    def test_vraies_fiches_a_relire_jamais_affichees(self):
-        """Lecture réelle (lot B) d'une fiche du dépôt, Qdrant simulé : statut a_relire."""
+    def test_fiche_a_relire_jamais_affichee(self):
+        """Simuler une copie non validée, indépendamment de la validation du dépôt."""
         document = json.loads((RACINE / "data/protocoles/inconscience.json").read_text(encoding="utf-8"))
         etape_1 = document["steps"][0]
-        point = {"payload": {**etape_1, "protocol_id": "inconscience", "status": document["status"],
-                             "validation": document["validation"]}}
+        point = {"payload": {**etape_1, "protocol_id": "inconscience", "status": "a_relire",
+                             "validation": None}}
         qdrant = httpx.Response(200, request=httpx.Request("POST", "http://qdrant"),
                                 json={"result": {"points": [point]}})
         from api.graph import decision
@@ -636,6 +636,7 @@ class TestPurgePeriodique(unittest.IsolatedAsyncioTestCase):
         """Le cycle de vie du routeur est fusionné avec celui du lot A dans api.main."""
         purge = AsyncMock()
         with patch("api.main.classer", AsyncMock()), patch("api.main.indexer", AsyncMock()), \
+                patch("api.main.ingest_all_protocols", AsyncMock()), \
                 patch.object(parcours, "_purge_periodique", purge):
             with TestClient(app):
                 pass

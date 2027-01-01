@@ -1,6 +1,8 @@
 """Socle FastAPI du lot A. Les routes du parcours appartiennent au lot C."""
 
-from contextlib import asynccontextmanager
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
 
 import httpx
 from fastapi import FastAPI, Request
@@ -18,17 +20,51 @@ from api.classification import (
 )
 from api.parcours import router as routeur_parcours
 from api.graph.routes import router as routeur_decision
+from api.graph.ingestion import COLLECTION_NAME, ingest_all_protocols
 from api.recherche import BASE, EMBED_MODEL, QDRANT_URL, indexer
+
+
+logger = logging.getLogger("uvicorn.error")
+RETRY_SECONDS = 10
+
+
+async def _initialiser(app: FastAPI) -> None:
+    async with httpx.AsyncClient(timeout=10, trust_env=False) as client:
+        await ingest_all_protocols(client)
+    async with httpx.AsyncClient(timeout=240, trust_env=False) as client:
+        await indexer(client)
+    await classer(Message(texte="Ceci est un test de démarrage."), delai=240)
+    app.state.initialise = True
+
+
+async def _essayer_initialisation(app: FastAPI) -> None:
+    try:
+        await _initialiser(app)
+    except (httpx.HTTPError, ModeleIndisponible, SortieInvalide) as exc:
+        logger.warning(
+            "Initialisation Qdrant/Ollama indisponible (%s). Nouvel essai dans %s s.",
+            type(exc).__name__, RETRY_SECONDS,
+        )
+
+
+async def _reessayer(app: FastAPI) -> None:
+    while not app.state.initialise:
+        await asyncio.sleep(RETRY_SECONDS)
+        await _essayer_initialisation(app)
 
 
 @asynccontextmanager
 async def demarrage(app: FastAPI):
-    async with httpx.AsyncClient(timeout=240, trust_env=False) as client:
-        await indexer(client)
-    # Charger les poids seuls ne prépare pas la première inférence sur GPU.
-    # Attendre une vraie sortie conforme avant d'accepter les messages.
-    await classer(Message(texte="Ceci est un test de démarrage."), delai=240)
-    yield
+    app.state.initialise = False
+    await _essayer_initialisation(app)
+    reprise = None if app.state.initialise else asyncio.create_task(_reessayer(app))
+    try:
+        yield
+    finally:
+        if reprise is not None:
+            reprise.cancel()
+            with suppress(asyncio.CancelledError):
+                await reprise
 
 
 app = FastAPI(lifespan=demarrage, docs_url=None, redoc_url=None, openapi_url=None)
@@ -49,10 +85,13 @@ async def entree_invalide(request: Request, exc: RequestValidationError):
 
 @app.get("/health")
 async def sante():
+    if not getattr(app.state, "initialise", False):
+        return erreur(503, "service_indisponible", "Initialisation en cours.")
     try:
         async with httpx.AsyncClient(timeout=2, trust_env=False) as client:
             (await client.get(f"{QDRANT_URL}/readyz")).raise_for_status()
             (await client.get(BASE)).raise_for_status()
+            (await client.get(f"{QDRANT_URL}/collections/{COLLECTION_NAME}")).raise_for_status()
             for nom in (OLLAMA_MODEL, EMBED_MODEL):
                 modele = await client.post(f"{OLLAMA_URL}/api/show", json={"model": nom})
                 modele.raise_for_status()

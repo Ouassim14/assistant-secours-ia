@@ -1,11 +1,17 @@
 """Chargement des fiches dans Qdrant, sans génération ni transformation du texte."""
 
+import logging
 import os
+from pathlib import Path
+from typing import get_args
 from uuid import NAMESPACE_URL, uuid5
 
 import httpx
 
-from api.graph.schemas import ProtocolDocument
+from api.graph.schemas import ProtocolDocument, ProtocolId
+
+PROTOCOL_DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "protocoles"
+logger = logging.getLogger("uvicorn.error")
 
 QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333").rstrip("/")
 COLLECTION_NAME = "protocoles"
@@ -33,20 +39,6 @@ async def _ingest_protocol(
     protocol: ProtocolDocument, client: httpx.AsyncClient
 ) -> None:
     await _ensure_collection(client)
-    deleted = await client.post(
-        f"{QDRANT_URL}/collections/{COLLECTION_NAME}/points/delete?wait=true",
-        json={
-            "filter": {
-                "must": [
-                    {
-                        "key": "protocol_id",
-                        "match": {"value": protocol.protocol_id},
-                    }
-                ]
-            }
-        },
-    )
-    deleted.raise_for_status()
     points = [
         {
             "id": _point_id(protocol.protocol_id, step.step_id),
@@ -65,7 +57,6 @@ async def _ingest_protocol(
                 "translations": {
                     language: translation.model_dump(mode="json")
                     for language, translation in step.translations.items()
-                    if translation.review.approved
                 },
                 "source": step.source.model_dump(mode="json"),
                 "question": step.question,
@@ -83,6 +74,16 @@ async def _ingest_protocol(
     )
     response.raise_for_status()
 
+    # Les UUID sont stables. Ne supprimer les étapes obsolètes qu'après l'écriture.
+    deleted = await client.post(
+        f"{QDRANT_URL}/collections/{COLLECTION_NAME}/points/delete?wait=true",
+        json={"filter": {
+            "must": [{"key": "protocol_id", "match": {"value": protocol.protocol_id}}],
+            "must_not": [{"has_id": [point["id"] for point in points]}],
+        }},
+    )
+    deleted.raise_for_status()
+
 
 async def ingest_protocol(
     protocol: ProtocolDocument, *, client: httpx.AsyncClient | None = None
@@ -94,3 +95,27 @@ async def ingest_protocol(
 
     async with httpx.AsyncClient(timeout=10, trust_env=False) as owned_client:
         await _ingest_protocol(protocol, owned_client)
+
+
+def load_protocols() -> list[ProtocolDocument]:
+    """Valider toutes les fiches avant la première écriture, sans charger sources.json."""
+    documents = []
+    for protocol_id in get_args(ProtocolId):
+        path = PROTOCOL_DIRECTORY / f"{protocol_id}.json"
+        document = ProtocolDocument.model_validate_json(path.read_bytes())
+        if document.protocol_id != protocol_id:
+            raise ValueError(f"Identifiant de fiche incohérent dans {path.name}")
+        documents.append(document)
+    return documents
+
+
+async def ingest_all_protocols(client: httpx.AsyncClient) -> None:
+    documents = load_protocols()
+    for document in documents:
+        await ingest_protocol(document, client=client)
+    logger.info(
+        "Qdrant : %d fiches, %d étapes, %d traductions chargées.",
+        len(documents),
+        sum(len(doc.steps) for doc in documents),
+        sum(len(step.translations) for doc in documents for step in doc.steps),
+    )
