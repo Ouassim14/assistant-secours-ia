@@ -184,6 +184,12 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visib
 .position { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 2px solid #ddd; }
 .position p { margin: 0 0 0.5rem; }
 
+/* Page de diagnostic du micro (S1-09) */
+.jauge { height: 1.25rem; margin-top: 0.75rem; border: 2px solid var(--texte); border-radius: 0.4rem; overflow: hidden; }
+.jauge-niveau { width: 0; height: 100%; background: var(--rouge); }
+.diag-etat { font-size: 1.2rem; font-weight: 800; }
+audio { width: 100%; margin-top: 0.75rem; }
+
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {

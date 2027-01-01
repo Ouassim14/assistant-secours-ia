@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnostic du micro – Assistant secours (test)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Diagnostic du micro</h1>
+    <p class="avertissement-test">
+      Page de test du lot C (S1-09). L'enregistrement reste dans ce téléphone : rien n'est envoyé au serveur.
+      Pendant l'essai, appelez un numéro de test (un proche), jamais un numéro d'urgence.
+    </p>
+
+    <h2>1. Capacités du navigateur</h2>
+    <dl id="capacites" class="bilan"></dl>
+
+    <h2>2. Essai de 3 secondes</h2>
+    <p>Appuyez, puis parlez normalement pendant 3 secondes.</p>
+    <button type="button" id="tester" class="bouton principal">Tester le micro (3 s)</button>
+    <div class="jauge" aria-hidden="true"><div id="niveau" class="jauge-niveau"></div></div>
+    <p id="etat" class="diag-etat" role="status" aria-live="polite">En attente.</p>
+
+    <h2>3. Résultat à reporter</h2>
+    <dl id="resultat" class="bilan"></dl>
+    <audio id="ecoute" controls hidden></audio>
+    <p class="source">Le niveau est mesuré en dBFS (0 = maximum). Seuil « son capté » : crête au-dessus de −50 dBFS.</p>
+  </main>
+  <script src="diagnostic-micro.js"></script>
+</body>
+</html>
